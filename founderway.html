@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FounderWay | Kiran Panjwani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#ededed);--mut:light-dark(#5f5f5f,#a0a0a0);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f3f3f3,#1a1a1a);--band:light-dark(#111111,#1f1f1f)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;margin:0}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:inherit;text-underline-offset:4px}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:720px}
+
+
+.kp{background:light-dark(#fff3b0,#4a3f00);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}
+.todo{display:block;border:2px dashed var(--mut);color:var(--mut);padding:10px 14px;margin:14px 0;font-size:15px;font-style:italic}
+.top .kp{color:#111}
+.draftbar{background:#fff3b0;color:#111;font-size:14px;padding:10px max(5vw,16px)}
+
+nav.crumbs{font-size:14px;padding-block:18px;color:#cfcfcf}
+nav.crumbs a{color:#fff}
+.top{background:var(--band);color:#f5f5f5;padding-bottom:40px}
+.top h1{font-size:clamp(44px,7vw,76px);margin-top:20px}
+.sub{font:500 21px/1.35 "Inter Tight",sans-serif;margin-top:14px;max-width:46ch;color:#e6e6e6}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin-top:34px}
+.meta div{border-top:2px solid #fff;padding-top:10px}
+.meta b{display:block;font:700 clamp(28px,3.6vw,42px)/1 "Inter Tight",sans-serif}
+.meta span{font-size:14px;color:#c4c4c4}
+
+section{padding-block:56px;border-bottom:1px solid var(--line)}
+.label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+section h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px}
+section p{margin:0 0 14px}
+blockquote{margin:22px 0;padding-left:20px;border-left:3px solid var(--ink);font:400 22px/1.45 "DM Serif Display",Georgia,serif}
+
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:3px solid var(--ink)}
+.stage{padding:18px 18px 8px 0}
+.stage .n{font:700 14px "Inter Tight";color:var(--mut)}
+.stage h3{font-size:20px;margin:6px 0 8px}
+.stage p{font-size:15px;color:var(--mut);margin:0 0 8px}
+.stage .why{font-size:14px;border-top:1px solid var(--line);padding-top:8px;color:var(--ink)}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:10px}
+.three div{border-top:1px solid var(--line);padding-top:12px}
+.three h3{font-size:18px;margin-bottom:6px}
+.three p{font-size:15px;color:var(--mut)}
+
+.shot{background:var(--soft);border:1px solid var(--line);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:14px;padding:20px;margin:24px 0 6px}
+.cap{font-size:13px;color:var(--mut);margin-bottom:10px}
+
+.roles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;margin-top:10px}
+.roles h3{font-size:18px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.roles ul{list-style:none;margin:0;padding:0}
+.roles li{padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+
+.measure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;margin-top:10px}
+.measure div{border-top:1px solid var(--line);padding-top:10px}
+.measure b{display:block;font:600 17px "Inter Tight"}
+.measure span{font-size:15px;color:var(--mut)}
+
+.next a{font-weight:600}
+footer{padding-block:40px;font-size:14px;color:var(--mut)}
+
+@media(max-width:860px){.meta,.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.three,.roles,.measure{grid-template-columns:minmax(0,1fr)}}
+.tline{margin-top:30px;border-left:3px solid var(--ink);padding-left:0}
+.st{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 32px;padding:20px 0 20px 28px;position:relative;border-bottom:1px solid var(--line)}
+.st::before{content:"";position:absolute;left:-9px;top:26px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.st .n{font:700 13px "Inter Tight";color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.st h3{font-size:22px;margin:4px 0 0}
+.st p{margin:0 0 8px}
+.st .what{color:var(--mut);font-size:16px}
+.logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.logos span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr)}}
+figure{margin:22px 0 8px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.st figure{margin:10px 0 4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.trio figure{margin:0}
+@media(max-width:760px){.trio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.sitenav{background:#111;color:#f5f5f5;font:500 14px/1 Inter,Geist,system-ui,sans-serif;border-bottom:1px solid #2a2a2a}
+.sitenav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.sitenav a{color:#cfcfcf;text-decoration:none;padding:4px 0}
+.sitenav a:hover{color:#fff}
+.sitenav a[aria-current=page]{color:#fff;border-bottom:2px solid #fff}
+.sitenav .home{color:#fff;font-weight:650;margin-right:auto}
+</style>
+<style>
+.meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chg{list-style:none;margin:10px 0 0;padding:0;counter-reset:c}
+.chg>li{counter-increment:c;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;padding:18px 0;border-top:1px solid var(--line)}
+.chg>li::before{content:counter(c);font:700 22px/1.2 "Inter Tight",sans-serif;color:var(--mut)}
+.chg p{margin:0}
+.chg figure{margin:14px 0 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr)}}
+.lead{font:600 clamp(22px,2.6vw,28px)/1.3 "Inter Tight",sans-serif;margin:0 0 16px}
+</style>
+<style>
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:0 0 26px}
+.facts div{border-top:2px solid var(--ink);padding-top:8px}
+.facts span{display:block;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.facts b{font-weight:500;font-size:15.5px}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;border-radius:999px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.feat{display:grid;gap:6px;margin:0 0 26px}
+.feat p{margin:0}
+.narrow .meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+.narrow .meta div{border-top-color:var(--ink)}
+.narrow .meta span{color:var(--mut)}
+@media(max-width:760px){.narrow .meta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="css/system.css">
+<body>
+
+<nav class="sitenav" aria-label="Site"><div class="in"><a href="index.html" class="home" target="_blank" rel="noopener noreferrer">Kiran Panjwani</a><a href="index.html#work" target="_blank" rel="noopener noreferrer">Work</a><a href="index.html#about" target="_blank" rel="noopener noreferrer">About</a><a href="projects.html" target="_blank" rel="noopener noreferrer">Projects</a><a href="founderway.html" aria-current="page" target="_blank" rel="noopener noreferrer">FounderWay</a><a href="blank-case-study.html" target="_blank" rel="noopener noreferrer">Blank</a><a href="blank-demo.html" target="_blank" rel="noopener noreferrer">Blank demo</a></div></nav>
+
+<header class="top pad">
+  <div class="wrap">
+    <h1>FounderWay</h1>
+    <p class="sub">Dium 2021 to 2024 · FounderWay since December 2024 · CEO</p>
+  </div>
+</header>
+
+<main>
+<section class="pad">
+  <div class="wrap narrow">
+    <div class="facts">
+      <div><span>Role</span><b>CEO: product development, research with founders, partnerships and sales</b></div>
+      <div><span>Collaborators</span><b>A CTO, a head of sales and partnerships, 2 engineers and an advisory board</b></div>
+      <div><span>Timeframe</span><b>Dium 2021 to 2024, FounderWay since December 2024</b></div>
+      <div><span>Status</span><b>Live: 2,000+ founders, 15 institutional partners</b></div>
+    </div>
+    <p>FounderWay started in 2021 as Dium, where I was an advisor and then cofounder and COO. When we relaunched as FounderWay at the end of 2024, I became CEO.</p>
+    <p>This work is the segue to <a href="blank-case-study.html" target="_blank" rel="noopener noreferrer">Blank</a>. Moving FounderWay from a B2C platform to B2B, and then into colleges and universities, is where I saw the gaps that AI is creating in learning.</p>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap narrow">
+    <h2>Problem and people</h2>
+    <p class="lead">Founders don't know what they don't know, and they don't know where to find it.</p>
+    <p>Some founders walk in and say, give me a curriculum, I want to follow the steps. Others say, don't tell me what to do, I'll tell you what I need. Everything we built came from trying to serve both.</p>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap narrow">
+    <h2>What founders told us</h2>
+    <p>Over my time at MaRS, I worked with 6,000 founders across the larger program, and we surveyed some of them about the challenges they faced and what helped them reach their next milestone. Education came up as the key every time: knowing what to learn, and learning it. Before building our curriculum, we interviewed 200 founders, and they told us the same thing.</p>
+    <p>What founders told us was that it's nice to know what you don't know, but the amount of work it takes to get to the next step makes them feel very stuck and blocked. A solution that helps them move forward faster would really change the way they approach launching products.</p>
+    <figure><img src="img/icorps-ecosystem.svg" alt="Stakeholder map. Inside the university: center director (buyer), student founders (users), advancement office, advisors and program staff, provost or dean (payer), faculty teaching venture courses, IT and procurement. Around it: peer center directors, NSF I-Corps hubs, government, alumni mentors and investors, foundations, banks and corporate sponsors, local accelerators." loading="lazy"><figcaption>NSF I-Corps Spark, 2026: a map of everyone around a university entrepreneurship center, from the director who buys to the student founders who use it.</figcaption></figure>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap narrow">
+    <h2>How FounderWay changed</h2>
+    <div class="tline">
+      <div class="st"><div><div class="n">Where it started</div><h3>The Milestone Canvas</h3></div><div>
+        <p>The Milestone Canvas was built from reading a lot of Steve Blank and his research on the <a href="https://steveblank.com/2011/08/29/it%E2%80%99s-not-how-big-it-is-%E2%80%93-it%E2%80%99s-how-well-it-performs-the-startup-genome-compass/" target="_blank" rel="noopener noreferrer">Startup Genome Compass</a>, on how founders go through idea, discovery and validation, and how customers are kept in the loop. The Four Steps to the Epiphany also helped me build this canvas. This is from a long time ago. My ideas have evolved, and what we do has changed.</p>
+        <figure><img src="img/milestone-canvas-2019.jpg" alt="The Milestone Canvas: product and customer milestones zigzag across Idea, Discovery and Validation toward alpha and beta sales, with finance, team and business milestones below." loading="lazy"><figcaption>The Milestone Canvas, 2019.</figcaption></figure></div></div>
+      <div class="st"><div><div class="n">Then</div><h3>Education with suggestive AI</h3></div><div>
+        <p>A curriculum, with AI suggesting how to make answers stronger.</p>
+        <figure><img src="img/fw-2024-dashboard.jpg" alt="FounderWay dashboard with a startup journey level, a checklist and links to one pagers" loading="lazy"><figcaption>The learning journey, levels and checklist (March 2024).</figcaption></figure></div></div>
+      <div class="st"><div><div class="n">Then</div><h3>The Business Model Canvas and Lean Canvas</h3></div><div>
+        <p>The frameworks most taught at the time.</p>
+        <figure><img src="img/fw-2024-lean-canvas.jpg" alt="Lean Canvas one pager inside FounderWay" loading="lazy"><figcaption>The Lean Canvas as a one pager (March 2024).</figcaption></figure></div></div>
+      <div class="st"><div><div class="n">What didn't work</div><h3>A locked journey with an end</h3></div><div>
+        <p>We assumed a step by step, locked journey would guide founders. Interviews showed they arrive with different knowledge and different needs, so we shifted to helping them get unblocked wherever they are. The course also had an endpoint: once founders finished it, there was nothing next to do. When our first 300 users finished the guidance and asked 'now what?', we built Ace Chat and workflows.</p>
+        <figure><img src="img/fw-2025-ace-chat.jpg" alt="Ace chat with suggested prompts" loading="lazy"><figcaption>Ace Chat, with suggested prompts and templates.</figcaption></figure></div></div>
+      <div class="st"><div><div class="n">2025</div><h3>Guidance</h3></div><div>
+        <figure><img src="img/fw-2025-guidance-map.jpg" alt="FounderWay Guidance shown as a winding path of milestones" loading="lazy"><figcaption>Guidance as a path of milestones, 2025.</figcaption></figure></div></div>
+      <div class="st"><div><div class="n">Now</div><h3>From founders to universities</h3></div><div>
+        <p>A platform each institution can shape for its own students. Ace Chat and workflows are below.</p>
+        <figure><img src="img/fw-2026-home.jpg" alt="FounderWay home today: ask Ace a question, quick starts like Lean Canvas and Mom Test, journey progress, recent work, team and perks" loading="lazy"><figcaption>FounderWay today (December 2026).</figcaption></figure></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap narrow">
+    <h2>Key features</h2>
+    <div class="feat"><p><b>Ace Chat.</b> Founders said, "I don't want to go through your curriculum. I just want to ask my question." So we built chat first, with engineered prompts behind it.</p>
+      <div>
+      <figure><img src="img/fw-2024-ai-copilot.jpg" alt="The first chat, then called AI Copilot, with topic buttons such as Product, Customer, Market and Feelings" loading="lazy"><figcaption>The first chat, then called AI Copilot (March 2024).</figcaption></figure>
+      </div></div>
+    <div class="feat"><p><b>Workflows.</b> Founders wanted strategy condensed onto one page they could work through alone.</p></div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap narrow">
+    <h2>Impact</h2>
+    <div class="meta" style="margin:0 0 24px">
+      <div><b>200</b><span>founder interviews before building the curriculum</span></div>
+      <div><b>2,000+</b><span>founders on the platform</span></div>
+      <div><b>15</b><span>institutional partners, including Harvard Innovation Labs and the University of Richmond</span></div>
+    </div>
+    <p><b>Into the classroom, January 2027.</b> FounderWay goes into New Venture Creation at the University of Richmond, taught by Dale Fickett, with 40 students. I'll look at when students use it (in class or on their own), what they ask Ace, whether they keep using it after the course, and what they say about it.</p>
+    <p>Many founders who first come to FounderWay say they could use a general AI to get what they need. The problem is not getting what they need. It's executing on it, and that is where they get stuck. FounderWay provides a clear path to success without dangling shiny objects. Other AIs will start telling you about next steps you need to jump to, and you're often lost in the mix. FounderWay is built from research and data, from understanding where founders lag and what they need to move forward.</p>
+  </div>
+</section>
+
+<section class="pad next">
+  <div class="wrap narrow">
+    <h2>Open questions</h2>
+    <p>Now that we are a B2B platform, the biggest open question is what data helps university administrators understand that a student is stuck, and how we can help them get unstuck. How can the AI be a proactive player alongside the administrative staff, asking students questions about what they need to do next?</p>
+    <p>Building FounderWay, I talked with about 200 professors and program directors, and I kept hearing that AI hands students the answers. That's what led to Blank.</p>
+    <div class="btns"><a class="btn" href="blank-case-study.html" target="_blank" rel="noopener noreferrer">Read the Blank case study</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="pad"><div class="wrap btns"><a class="btn alt" href="index.html" target="_blank" rel="noopener noreferrer">Back to Kiran Panjwani</a></div></footer>
+
+</body>
+</html>

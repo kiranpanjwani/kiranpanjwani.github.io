@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blank | Kiran Panjwani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#5e5e5e,#a3a3a3);--line:light-dark(#e6e6e6,#262626);--soft:light-dark(#f4f4f4,#161616);--blue:#0b5cff;--bluesoft:light-dark(#e8efff,#0f1d3d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.025em;line-height:1.05;text-wrap:balance;font-weight:650}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.kick{font-size:15px;font-weight:600;color:var(--mut);margin-bottom:14px}
+h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
+.sub{color:var(--mut);max-width:62ch;margin-top:16px;font-size:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar .in{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:9px;font-weight:650;font-size:18px;letter-spacing:-.02em;flex:none;text-decoration:none;color:var(--ink)}
+.mark i{width:20px;height:20px;border-radius:50%;background:var(--blue);display:block}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--mut);text-decoration:none;font-size:14px;padding:7px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+.nav a.on{background:var(--ink);color:var(--bg)}
+.prog{height:2px;background:var(--blue);width:0;transition:width .1s linear}
+@media(max-width:700px){.bar .in{gap:12px}.mark span{display:none}}
+</style>
+<style>
+.draftbar{background:#fff3b0;color:#111;font-size:14px;padding:10px max(5vw,16px)}
+.todo{display:block;border:2px dashed var(--mut);color:var(--mut);padding:10px 14px;margin-top:14px;font-size:15px;font-style:italic}
+.bo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.bo div{border:1px solid var(--line);border-radius:22px;padding:22px}
+.sumlist{margin:0;padding-left:1.2em;max-width:70ch;font-size:18px}.sumlist li{margin:0 0 10px}
+.bo h3{font-size:20px;margin-bottom:8px}
+.bo p{color:var(--mut);font-size:15px;margin:0 0 8px}
+@media(max-width:760px){.bo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.sitenav{background:#111;color:#f5f5f5;font:500 14px/1 Inter,Geist,system-ui,sans-serif;border-bottom:1px solid #2a2a2a}
+.sitenav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.sitenav a{color:#cfcfcf;text-decoration:none;padding:4px 0}
+.sitenav a:hover{color:#fff}
+.sitenav a[aria-current=page]{color:#fff;border-bottom:2px solid #fff}
+.sitenav .home{color:#fff;font-weight:650;margin-right:auto}
+</style>
+<style>
+.dt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0 auto;max-width:1200px;border-top:2px solid currentColor}
+.dt a{display:block;padding:12px 12px 14px 0;text-decoration:none;color:inherit}
+.dt b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.dt span{display:block;font-size:15px;font-weight:600;margin-top:2px}
+.dt small{display:block;font-size:13px;opacity:.7;margin-top:2px;line-height:1.35}
+.dtwrap{padding:22px max(5vw,16px) 6px}
+.dstage{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:2px 9px;margin-right:8px;vertical-align:1px}
+@media(max-width:760px){.dt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/system.css">
+<body>
+<nav class="sitenav" aria-label="Site"><div class="in"><a href="index.html" class="home" target="_blank" rel="noopener noreferrer">Kiran Panjwani</a><a href="index.html#work" target="_blank" rel="noopener noreferrer">Work</a><a href="index.html#about" target="_blank" rel="noopener noreferrer">About</a><a href="projects.html" target="_blank" rel="noopener noreferrer">Projects</a><a href="founderway.html" target="_blank" rel="noopener noreferrer">FounderWay</a><a href="blank-case-study.html" aria-current="page" target="_blank" rel="noopener noreferrer">Blank</a><a href="blank-demo.html" target="_blank" rel="noopener noreferrer">Blank demo</a></div></nav>
+<div class="bar">
+  <div class="in"><a class="mark" href="#top"><i></i><span>Blank</span></a>
+  <nav class="nav" id="nav" aria-label="Sections"></nav></div>
+  <div class="prog" id="prog"></div>
+</div>
+
+<style>
+.hero{padding-bottom:clamp(24px,4vw,56px)}
+.hero h1{font-size:clamp(44px,7vw,88px);max-width:14ch;font-weight:700;letter-spacing:-.04em;line-height:.98}
+.hero .row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-top:24px}
+.lede{font-size:clamp(17px,1.7vw,20px);max-width:48ch}
+.facts{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 24px;font-size:14.5px}
+.facts div{border-top:1px solid var(--line);padding-top:8px}
+.facts span{display:block;color:var(--mut);font-size:13px}
+.facts b{font-weight:600}
+@media(max-width:900px){.hero .row{grid-template-columns:minmax(0,1fr)}}
+.demo-btn{display:inline-block;margin-top:20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px}
+.demo-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.sech{padding-bottom:0}
+.sech h2{font-size:clamp(34px,4.4vw,56px);border-top:3px solid var(--ink);padding-top:22px}
+.lead2{font-size:clamp(24px,2.8vw,34px);font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:0 0 14px}
+.kp{background:#fff3b0;color:#111;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.kpslot{max-width:62ch;margin-top:18px;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg)!important;text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;border-radius:999px}
+.btn.alt{background:transparent;color:var(--ink)!important;border:1.5px solid var(--ink)}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap">
+    <h1>Multiplying the teacher in every breakout room.</h1>
+    <div class="row">
+      <div><p class="lede">A professor can only sit at one table. The best moments in group work happen when someone asks the right question at the right time, and most groups spend most of their time without that person. This case study follows the problem, the design of Blank, and the questions I want to study next.</p>
+      <p style="margin:0"><a class="demo-btn" href="blank-demo.html" target="_blank" rel="noopener noreferrer">Try the demo</a></p></div>
+      <div class="facts">
+        <div><span>Role</span><b>Concept, research and design</b></div>
+        <div><span>By</span><b>Kiran Panjwani</b></div>
+        <div><span>Early supporters</span><b>Daryl and Asif</b></div>
+        <div><span>Timeframe</span><b>June 2026 to now</b></div>
+        <div><span>Status</span><b>Design research concept, 2026</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.orig{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px 72px;align-items:start;border-top:1px solid var(--line);padding-top:clamp(32px,4vw,56px)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.nums div{border-top:2px solid var(--ink);padding-top:12px}
+.nums b{display:block;font-size:clamp(48px,6vw,76px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.nums span{color:var(--mut);font-size:15px}
+.otx{display:grid;gap:14px;font-size:17.5px}
+.otx p:first-child{font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-.015em;line-height:1.3}
+@media(max-width:860px){.orig{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sech" id="problem"><div class="wrap"><h2>Problem and people</h2><p class="kpslot">Blank grew out of FounderWay. If I hadn't had the opportunity to immerse myself in FounderWay's journey from a B2C platform to B2B, and then into colleges and universities, I wouldn't have seen the gaps that AI is creating in learning and in how students are being taught, and how AI is truly eroding the learning space. If we don't do something, this will quickly make education redundant in some ways.</p></div></section>
+<section class="band" id="serves">
+  <div class="wrap">
+    <p class="lead2">Two people at very different tables.</p>
+    <div class="who">
+      <div class="wc"><h3>The professor</h3><dl><dt>Wants</dt><dd>Every group to think harder, not just finish the task</dd><dt>Worries</dt><dd>AI doing the students' work; groups stuck where she can't see them</dd><dt>Does</dt><dd>Sets Blank's direction once per course and once per activity, then gets called in when a group needs her</dd></dl></div>
+      <div class="wc"><h3>Students in a small group</h3><dl><dt>Want</dt><dd>To get unstuck and get it done</dd><dt>Struggle</dt><dd>Open problems, splitting the work, quiet voices, arguing in circles</dd><dt>Do</dt><dd>Switch Blank on for their group, keep talking, and call the professor when they need her</dd></dl></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="gap">
+  <div class="wrap">
+    <p class="lead2">Group work breaks down the moment a group gets stuck.</p>
+    <p class="sub">Students are often new to thinking through open problems together. When they hit a wall, there is no one at the table to help them reason through it. So they split the work, go quiet, or ask AI for the answer. It happens in every kind of group work.</p>
+    <div class="tabs" role="tablist" aria-label="Kinds of group work" id="tabs"></div>
+    <div class="story" id="story" role="tabpanel"></div>
+    <p class="ex">Illustrative examples, drawn from patterns I have seen running programs, workshops and founder cohorts.</p>
+    <div class="probs" style="grid-template-columns:minmax(0,1fr)">
+      <div class="pb key"><h3>And AI tends to do the work</h3><p>In my conversations with professors and program directors through FounderWay, many told me plainly they don't want AI in their classrooms, because it hands students the answer. Blank starts from the opposite place: it is not the AI that does the work.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band sech" id="research"><div class="wrap"><h2>Research and evidence</h2></div></section>
+<section class="band" id="origin" style="padding-top:0">
+  <div class="wrap">
+    <div class="orig">
+      <div>
+        <div class="nums"><div><b>200</b><span>professors and program directors I've talked with</span></div><div><b>Since 2021</b><span>building FounderWay (as Dium, then FounderWay)</span></div></div>
+      </div>
+      <div class="otx">
+        <p>I didn't set out to build a classroom AI. The problem found me.</p>
+        <p>Building FounderWay, an AI-native platform for founders, I've talked with about 200 professors and program directors. We were working out how to build workbooks and curriculum inside the platform, and the same story kept coming up on its own: how hard it is to teach well when students split into groups and the teacher can only be in one place.</p>
+        <p>Those conversations are the research behind this case study.</p>
+        <p>FounderWay started by selling to founders directly. When we pivoted to selling to universities and programs, my conversations changed. I was now talking with the directors and administrators of accelerator programs, many of whom also teach entrepreneurship or strategy at their schools. Over about 200 of these conversations, I kept hearing the same thing: AI is moving fast and higher ed is slow to catch up. Schools either shut AI down or don't help students get ready for the job market, and most AI tools just hand students the answers. Before testing anything, I'd start with observation: sitting in classes to see how the best teachers build analytical thinking, and how students take it in.</p>
+        <p>In 2024, a law professor at Pace told me they were firmly against AI in the classroom: it hallucinates and gets things wrong, and it can. I asked them to show me what they had actually typed. Their prompt had far less context than they had just given me out loud, explaining what they wanted. That showed me a gap between what we expect AI to already know and what we actually tell it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="building" style="padding-top:0">
+  <div class="wrap" style="border-top:1px solid var(--line);padding-top:clamp(40px,5vw,72px)">
+    <p class="lead2">Work at the Media Lab that Blank builds on.</p>
+    <div class="bo">
+      <div><h3>AI that asks instead of tells</h3><p>Danry, Pataranutaporn and Maes, CHI 2023. In a study of 210 people, an AI that framed its feedback as questions made people significantly better at spotting flawed logic than an AI that explained its answer, or no AI.</p><p>Their study showed one person, in a lab task, reasoning better when AI asked questions. Blank asks what happens with a whole group, in a real class, over a semester, with the professor in the loop.</p></div>
+      <div><h3>Future You</h3><p>Pataranutaporn and colleagues, 2024. An AI twin of a person's future self. In a study of 344 people, users felt closer to their future selves and less anxious.</p><p>Future You is an AI twin of the user's future self. Blank is a twin of the professor's intent. That raises its own questions: who controls the twin, and does the professor agree to how it speaks for her?</p></div>
+    </div>
+    <div style="border-top:1px solid var(--line);margin-top:clamp(32px,4vw,56px);padding-top:clamp(28px,4vw,48px)">
+      <p class="lead2">What the research adds up to</p>
+      <ul class="sumlist">
+        <li>Schools either shut AI down or don't help students get ready for the job market, and most AI tools just hand students the answers.</li>
+        <li>There is a gap between what we expect AI to already know and what we actually tell it.</li>
+        <li>An AI that asks questions helped one person, in a lab task, reason better. Blank asks what happens with a whole group, in a real class, over a semester, with the professor in the loop.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="band sech" id="solution"><div class="wrap"><h2>Solution and design rationale</h2></div></section>
+<section class="band idea" id="idea" style="padding-top:0">
+  <div class="wrap">
+    <div class="row2"><p class="lead2">Where the professor can't be, Blank is.</p><p class="sub" style="margin:0">Blank is a twin of the professor's intent in every group she can't sit with. It listens, notices when a group is stuck, and asks the question that gets them moving again. When a group truly needs her, Blank reaches out. If the professor is available at that time, she can join. Otherwise she gets a brief text message or email with the question, and Blank brings her answer back to the team.</p></div>
+    <div class="rooms" id="rooms" aria-label="Four breakout groups: the professor at one, Blank at the others"></div>
+  </div>
+</section>
+<section class="band beh" id="behaves">
+  <div class="wrap">
+    <p class="lead2">It shows up with intention, awareness and curiosity.</p>
+    <p class="sub">Most AI waits to be asked, or talks whenever it can. Blank behaves like a thoughtful person at the table: it has a face, it shows what it's feeling, and it raises its hand. Pick a state to see it.</p>
+    <div class="stage">
+      <div class="orbbox">
+        <svg id="face" data-s="listening" viewBox="0 0 400 400" role="img" aria-label="Blank, listening">
+          <defs>
+            <radialGradient id="gBlue" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#5b8fff"/><stop offset=".55" stop-color="#0b5cff"/><stop offset="1" stop-color="#0838b8"/></radialGradient>
+            <radialGradient id="gGrey" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#b9b9b9"/><stop offset="1" stop-color="#6d6d6d"/></radialGradient>
+          </defs>
+          <circle class="b-ring" cx="200" cy="200" r="150"/>
+          <g class="b-hand"><rect x="318" y="88" width="34" height="78" rx="17"/><rect x="306" y="140" width="58" height="50" rx="22"/></g>
+          <g class="b-bell"><circle cx="318" cy="96" r="34" fill="#f2f2f2"/><path d="M304 106 Q304 82 318 80 Q332 82 332 106 Z" fill="#0b0b0b"/><circle cx="318" cy="111" r="4" fill="#0b0b0b"/></g>
+          <g class="b-face">
+            <circle class="b-body" cx="200" cy="200" r="122" fill="url(#gBlue)"/>
+            <ellipse cx="160" cy="160" rx="46" ry="30" fill="#fff" opacity=".12"/>
+            <rect class="b-eye eyeL" x="152" y="168" width="20" height="38" rx="10"/>
+            <rect class="b-eye eyeR" x="228" y="168" width="20" height="38" rx="10"/>
+            <path class="b-mouth" d="M178 246 Q200 262 222 246"/>
+          </g>
+        </svg>
+        <div class="why" aria-live="polite"><b id="whyTxt">Following the conversation</b></div>
+      </div>
+      <div class="ctrls" id="ctrls"><h3>Blank's states</h3></div>
+    </div>
+    <div class="pgrid">
+      <div class="pg"><h3>Intention</h3><p>Blank only speaks when it has a reason, and shows the reason before it says anything.</p><ul><li>Raises its hand instead of interrupting</li><li>The group lets it in, or waves it off</li><li>Waved off often, it raises its hand less</li></ul></div>
+      <div class="pg"><h3>Awareness</h3><p>Blank reads the room, not just the words.</p><ul><li>Notices disagreement before the group does</li><li>Notices who hasn't spoken</li><li>Notices when a group is truly stuck, and reaches out to the professor</li></ul></div>
+      <div class="pg"><h3>Curiosity</h3><p>Blank asks questions that open the conversation. It never closes one with an answer.</p><ul><li>Names the tension, then hands it back</li><li>Asks for evidence, not opinions</li><li>Pushes toward a plan the group can test</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="band" id="flow">
+  <div class="wrap">
+    <p class="lead2">The professor sets the intent. Blank carries it.</p>
+    <div class="phase">
+      <div class="ph"><h3>Before class</h3><p>Minutes of setup, done once per course and once per activity.</p><span class="who-t">The professor</span></div>
+      <div class="vsteps">
+        <div class="vs"><b>Blank learns how the professor teaches</b><span>This can be done in one of two ways, or both. The professor can fill out an onboarding form, or upload a few of their class transcripts, and Blank can learn from their methodology of interaction with students.</span></div>
+        <div class="vs"><b>Introduces themselves</b><span>Who they are, what they teach, how they like students to think.</span></div>
+        <div class="vs"><b>Adds a course</b><span>Uploads the syllabus. Blank drafts the purpose and learning objectives for the professor to edit, not write from scratch.</span></div>
+        <div class="vs"><b>Sets Blank's direction</b><span>Whether answers are ever allowed, how much friction to add, what Blank must never reveal, and how long a group can be stuck before the professor is called.</span></div>
+        <div class="vs"><b>Starts the day's activity</b><span>A current case, a goal and a time limit. One link goes to every group.</span></div>
+      </div>
+    </div>
+    <div class="phase during">
+      <div class="ph"><h3>During class</h3><p>Each breakout group, wherever it meets.</p><span class="who-t">The group, with Blank</span></div>
+      <div class="vsteps">
+        <div class="vs"><b>A student switches Blank on</b><span>For the whole group, in their chat, at the table or in the breakout call.</span></div>
+        <div class="vs"><b>Blank listens</b><span>It follows the discussion against the professor's intent, quietly.</span></div>
+        <div class="vs"><b>Blank raises its hand</b><span>With its reason showing. The group lets it in or waves it off.</span></div>
+        <div class="vs esc"><b>Blank reaches the professor when a group needs her</b><span>Students can tap "Ask the professor" at any time. Blank also suggests it when a group has been stuck longer than the professor allowed. If the professor is available, she can join. If not, she gets a brief text message or email with the question, and Blank brings her answer back to the team.</span>
+          <div class="esccard">
+            <div class="note" aria-label="Sample notification to the professor">
+              <div class="nh"><i></i><div><b>Group 3 needs you</b><small>Blank, 2 minutes ago</small></div></div>
+              <ul><li>Debating the price for 12 minutes: $29 vs $34</li><li>Sam and Priya haven't spoken since minute 4</li><li>Asked Blank for the answer twice</li></ul>
+              <div class="wy"><b>Why now:</b> stuck in a loop. Blank's questions aren't moving them. A nudge from you would.</div>
+              <div class="acts"><span>Join group 3</span><span>Reply with a hint</span></div>
+            </div>
+            <div class="esctxt">
+              <p><b>The professor stays in the loop</b> without hovering. She sees which groups are moving and which need her, and why.</p>
+              <p><b>Blank knows its limits.</b> Some moments need a human: a conflict, confusion about the assignment itself, or a group that has stopped trying.</p>
+              <p class="ex" style="margin:0">Sample notification.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="ph"><h3>After class</h3><p>A readout for everyone who was in the room, and the one who wasn't.</p><span class="who-t">The professor and the group</span></div>
+      <div class="vsteps">
+        <div class="vs"><b>The professor gets a readout per group</b><span>Where each group started, where it got to, who contributed, and where it got stuck.</span></div>
+        <div class="vs"><b>The group gets its decision log</b><span>What they decided, in their own words, and what they still need to settle.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band" id="choices">
+  <div class="wrap">
+    <p class="lead2">Every design decision, and why.</p>
+    <div class="dec"><table>
+      <thead><tr><th>Chose</th><th>Instead of</th><th>Because</th></tr></thead>
+      <tbody>
+        <tr><td>Never do the work</td><td>Give answers or hints on request</td><td>The struggle is where learning happens, and it's what lets hesitant professors say yes.</td></tr>
+        <tr><td>Raise a hand</td><td>Interrupt, or wait to be asked</td><td>The group stays in charge of its own conversation. Being waved off is useful data, too.</td></tr>
+        <tr><td>Reach the professor</td><td>Try to handle every situation</td><td>Some moments need a human. Blank's job is to know when, and to brief her well.</td></tr>
+        <tr><td>One Blank per group, multiplayer</td><td>One AI per student</td><td>Personal AI pulls students apart. A shared one gives them something to think through together.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="band sech" id="questions"><div class="wrap"><h2>Open research questions</h2></div></section>
+<section class="band" style="padding-top:0"><div class="wrap">    <div class="next">
+      <div><p class="lead2" style="font-size:clamp(22px,2.4vw,28px)">The questions I want to study next.</p></div>
+      <ol>
+        <li>When should an AI stay silent in a group, and how would we know it chose well?</li>
+        <li>Does a visible hand raise change how much students trust and use AI?</li>
+        <li>When is the right moment to call in the human, and what does she need to know?</li>
+        <li>Can group level thinking be measured as reliably as an individual's?</li>
+      </ol>
+    </div>
+</div></section>
+<section class="band" id="leaves">
+  <div class="wrap">
+    
+    <div class="out" style="grid-template-columns:minmax(0,1fr)"><div class="oc m"><h3>What I'd measure</h3><ul><li>Depth: opinions, to evidence, to a testable plan</li><li>Evenness: how widely voices are spread</li><li>Time stuck, and how groups got unstuck</li><li>Transfer: a solo task a week later, without AI</li><li>Trust: would the professor use it again</li></ul></div></div>
+  </div>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:40px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Geist,sans-serif;cursor:pointer}
+.tabs button:hover{border-color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.story{margin-top:20px;border-radius:24px;border:1px solid var(--line);padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 56px}
+.story h3{font-size:24px}
+.story .meta{color:var(--mut);margin-top:8px;font-size:15.5px}
+.key2{display:grid;gap:10px;margin-top:22px;font-size:14.5px;color:var(--mut)}
+.key2 span{display:flex;align-items:center;gap:10px}
+.tl{position:relative;display:grid;gap:20px}
+.tl::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--ink)}
+.ti{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 16px;position:relative}
+.dt{display:flex;justify-content:center;padding-top:3px}
+.dt i,.key2 i{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);background:var(--bg);display:block;flex:none}
+.dt i.k,.key2 i.k{background:var(--ink)}
+.ti b{display:block;font-size:14px;color:var(--mut);font-weight:500}
+.ti p{font-size:17px}
+.ex{font-size:13px;color:var(--mut);margin-top:14px}
+.probs-h{margin-top:72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end}
+.probs-h h3{font-size:clamp(26px,2.8vw,34px)}
+.probs-h p{color:var(--mut)}
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.pb{border-radius:20px;background:var(--soft);padding:20px}
+.pb h3{font-size:19px;margin-bottom:6px}
+.pb p{color:var(--mut);font-size:15px}
+.pb.key{grid-column:1/-1;background:var(--ink);color:var(--bg)}
+.pb.key p{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+@media(max-width:860px){.story,.probs-h{grid-template-columns:minmax(0,1fr)}.probs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.probs{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<style>
+.idea .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end}
+.rooms{margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rm{border-radius:24px;background:var(--soft);padding:16px;display:flex;flex-direction:column;gap:10px;min-height:250px}
+.rm .hd{font-size:13.5px;color:var(--mut)}
+.rm .tbl{flex:1;position:relative;display:grid;place-items:center}
+.rm .top-t{width:72%;aspect-ratio:1.6;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.rm .sd{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.rm .st-l{font-size:14.5px;font-weight:600}
+.rm .st-l small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}
+.rm.prof .top-t{border:2px solid var(--ink)}
+.pf{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:650;font-size:13px}
+.rm.alert{background:var(--bluesoft);outline:2px solid var(--blue)}
+@media(max-width:900px){.idea .row2{grid-template-columns:minmax(0,1fr)}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.rm{min-height:210px;padding:12px}.rm .st-l small{display:none}}
+</style>
+
+<style>
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.fm{border-radius:24px;background:var(--soft);padding:20px;display:flex;flex-direction:column;gap:14px}
+.fm h3{font-size:21px}
+.fm p{color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:550;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 11px}
+.scr{background:var(--bg);border-radius:16px;border:1px solid var(--line);overflow:hidden;min-height:230px;display:flex;flex-direction:column;font-size:14px}
+.scr .tb{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+.scr .tb i{width:8px;height:8px;border-radius:50%;background:var(--line);display:block}
+.scr .bd{padding:12px;display:flex;flex-direction:column;gap:9px;flex:1}
+.bub{padding:8px 12px;border-radius:14px;background:var(--soft);max-width:88%}
+.bub.me{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.bub small{display:block;font-size:12px;opacity:.65;margin-bottom:1px}
+.ask{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--bluesoft);border:1px solid var(--blue)}
+.dot{width:22px;height:22px;border-radius:50%;background:var(--blue);flex:none}
+.tableV{flex:1;display:grid;place-items:center;position:relative;min-height:150px}
+.tableV .t{width:150px;height:96px;border-radius:50%;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center}
+.seat{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600;display:grid;place-items:center}
+.phone{width:30px;height:48px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+.phone i{width:16px;height:16px;border-radius:50%;background:var(--blue);display:block}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1}
+.tile{border-radius:10px;background:#1c1c1c;color:#eee;font-size:12px;display:flex;align-items:flex-end;padding:6px;min-height:62px}
+.tile.bl{background:#0a1a3d;align-items:center;justify-content:center;flex-direction:column;gap:4px;outline:2px solid var(--blue)}
+.tile.bl i{width:22px;height:22px;border-radius:50%;background:var(--blue);display:block}
+.cap{font-size:13px;color:var(--mut)}
+@media(max-width:900px){.places{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.beh{background:var(--ink);color:var(--bg)}
+.beh .sub{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.beh .kick{color:#a3a3a3}
+.stage{margin-top:40px;border-radius:28px;background:#161616;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);overflow:hidden;color:#f2f2f2}
+.orbbox{position:relative;min-height:420px;display:grid;place-items:center}
+.orbbox svg{width:min(76%,360px);height:auto;overflow:visible}
+.why{position:absolute;left:22px;bottom:20px;right:22px;font-size:15px}
+.why b{display:inline-block;background:#0b0b0b;border:1px solid #333;padding:7px 14px;border-radius:999px;font-weight:550}
+.ctrls{border-left:1px solid #2a2a2a;padding:20px;display:flex;flex-direction:column;gap:6px;background:#0f0f0f}
+.ctrls h3{font-size:16px;margin-bottom:6px}
+.stb{display:grid;grid-template-columns:12px minmax(0,1fr);gap:3px 12px;text-align:left;width:100%;padding:11px 13px;border-radius:14px;border:1px solid transparent;background:none;color:#f2f2f2;font:inherit;cursor:pointer}
+.stb:hover{background:#1c1c1c}
+.stb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stb[aria-pressed=true]{border-color:#f2f2f2;background:#1c1c1c}
+.stb i{width:12px;height:12px;border-radius:50%;margin-top:6px;display:block}
+.stb b{font-weight:600}
+.stb span{grid-column:2;font-size:13.5px;color:#a3a3a3;line-height:1.45}
+.b-ring{fill:none;stroke:var(--blue);stroke-width:3;opacity:0;transform-origin:200px 200px}
+.b-body{transition:fill .4s}
+.b-eye{fill:#fff;transition:transform .45s ease;transform-box:fill-box;transform-origin:center}
+.b-mouth{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
+.b-hand{fill:#f2f2f2;opacity:0;transform:translate(0,40px);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.b-bell{opacity:0;transition:opacity .3s}
+.b-face{transition:transform .5s ease;transform-origin:200px 200px}
+svg[data-s=listening] .b-ring{animation:breathe 3.6s ease-in-out infinite}
+svg[data-s=listening] .b-eye{animation:blink 5s infinite}
+svg[data-s=curious] .b-face{transform:rotate(-9deg) translate(-6px,0)}
+svg[data-s=curious] .eyeR{transform:translate(0,-6px)}
+svg[data-s=wants] .b-hand{opacity:1;transform:translate(0,0)}
+svg[data-s=wants] .b-face{transform:translate(0,-8px)}
+svg[data-s=wants] .b-eye{transform:translate(6px,-10px)}
+svg[data-s=wants] .b-ring{opacity:.35;stroke-width:6}
+svg[data-s=speaking] .b-ring{animation:talk 1.1s ease-out infinite}
+svg[data-s=speaking] .b-mouth{animation:speak .5s ease-in-out infinite alternate}
+svg[data-s=quiet] .b-body{fill:url(#gGrey)}
+svg[data-s=quiet] .b-eye{transform:scaleY(.18)}
+svg[data-s=quiet] .b-face{transform:translate(0,10px)}
+svg[data-s=escalate] .b-bell{opacity:1}
+svg[data-s=escalate] .b-ring{animation:talk 1.6s ease-out infinite}
+svg[data-s=escalate] .b-eye{transform:translate(0,-4px) scaleY(.8)}
+@keyframes breathe{0%,100%{opacity:.08;transform:scale(1)}50%{opacity:.3;transform:scale(1.06)}}
+@keyframes talk{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.22)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes speak{from{transform:scaleY(.6)}to{transform:scaleY(1.2)}}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}
+.pg{border-top:2px solid var(--blue);padding-top:18px}
+.pg h3{font-size:26px;margin-bottom:10px}
+.pg p{color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.pg ul{margin:14px 0 0;padding-left:18px;font-size:15px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.ctrls{border-left:0;border-top:1px solid #2a2a2a}.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.orbbox{min-height:320px}.ctrls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.ctrls h3{grid-column:1/-1}.stb span{display:none}}
+</style>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.wc{border:1px solid var(--line);border-radius:24px;padding:26px;display:grid;gap:14px}
+.wc h3{font-size:24px}
+.wc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 20px;font-size:15.5px}
+.wc dt{color:var(--mut)}
+.wc dd{margin:0}
+@media(max-width:760px){.who{grid-template-columns:minmax(0,1fr)}.wc dl{grid-template-columns:minmax(0,1fr);gap:2px}.wc dd{margin-bottom:8px}}
+</style>
+
+
+<style>
+.phase{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px 48px;padding:36px 0;border-top:1px solid var(--line)}
+.phase:first-of-type{margin-top:40px}
+.ph h3{font-size:28px}
+.ph p{color:var(--mut);margin-top:8px;font-size:15.5px}
+.ph .who-t{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;border-radius:999px;padding:4px 11px;background:var(--soft)}
+.phase.during .who-t{background:var(--bluesoft);color:var(--blue)}
+.vsteps{display:grid;gap:22px;position:relative}
+.vsteps::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--ink)}
+.phase.during .vsteps::before{background:var(--blue)}
+.vs{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 16px}
+.vs::before{content:"";grid-column:1;grid-row:1/span 9;justify-self:center;margin-top:3px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.vs>*{grid-column:2}
+.phase.during .vs::before{border-color:var(--blue)}
+.vs b{display:block;font-size:18px;font-weight:600;line-height:1.3}
+.vs span{color:var(--mut);font-size:15.5px;display:block;max-width:60ch}
+.vs.esc::before{background:var(--blue);border-color:var(--blue)}
+.esccard{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.note{border-radius:20px;background:var(--bg);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);padding:16px;font-size:14.5px}
+.note .nh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.note .nh i{width:28px;height:28px;border-radius:50%;background:var(--blue);display:block;flex:none}
+.note .nh b{font-size:15px}
+.note .nh small{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
+.note ul{margin:0 0 10px;padding-left:18px;display:grid;gap:3px}
+.note .wy{background:var(--bluesoft);border-radius:12px;padding:9px 12px;margin-bottom:12px}
+.note .acts{display:flex;gap:8px;flex-wrap:wrap}
+.note .acts span{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--ink)}
+.note .acts span:first-child{background:var(--ink);color:var(--bg)}
+.esctxt{font-size:15.5px;display:grid;gap:10px}
+.esctxt p{color:var(--mut)}
+.esctxt b{color:var(--ink)}
+@media(max-width:860px){.phase{grid-template-columns:minmax(0,1fr)}.esccard{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.room{background:#0b0b0b;color:#f2f2f2}
+.room .sub{color:#a3a3a3}
+.room .kick{color:#a3a3a3}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:14px;color:#cfcfcf}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:12px;height:12px;border-radius:50%;display:block}
+.frames{display:grid;margin-top:36px}
+.fr{display:grid;grid-template-columns:70px 110px minmax(0,1.4fr) minmax(0,1fr);gap:16px 28px;padding:26px 0;border-top:1px solid #262626;align-items:start;}
+.fr.in{opacity:1;transform:none}
+.tm{font-size:22px;font-weight:650;letter-spacing:-.02em;color:#fff}
+.tm small{display:block;font-size:12.5px;font-weight:400;color:#8a8a8a;letter-spacing:0}
+.mini{width:84px;height:84px}
+.mini svg{width:100%;height:100%;overflow:visible}
+.tr{display:grid;gap:8px}
+.ln{font-size:16px}
+.ln b{color:#8a8a8a;font-weight:500;margin-right:8px}
+.ln.bl{color:#fff;background:#0a1a3d;border:1px solid var(--blue);border-radius:14px;padding:10px 14px}
+.ln.bl b{color:#7ea4ff}
+.ln.sys{color:#7ea4ff}
+.nt h3{font-size:17px;margin-bottom:6px;color:#fff}
+.nt p{color:#a3a3a3;font-size:15px}
+.chip{display:inline-block;font-size:13px;border:1px solid #333;border-radius:999px;padding:3px 10px;margin-top:10px;color:#cfcfcf}
+.room .ex{color:#8a8a8a}
+@media(max-width:860px){.fr{grid-template-columns:60px minmax(0,1fr)}.mini{width:56px;height:56px}.tm{grid-column:2}.tr,.nt{grid-column:1/-1}.fr .mini{grid-row:1/3;grid-column:1}.fr .tm{grid-row:1}}
+</style>
+
+<style>
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.oc{border-radius:24px;background:var(--soft);padding:24px}
+.oc h3{font-size:22px;margin-bottom:12px}
+.oc ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.oc.m{background:var(--bluesoft)}
+@media(max-width:860px){.out{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.dec{margin-top:36px;overflow-x:auto}
+.dec table{width:100%;border-collapse:collapse;font-size:15.5px}
+.dec th{text-align:left;font-weight:600;padding:12px 14px 12px 0;border-bottom:2px solid var(--ink);font-size:14px}
+.dec td{padding:16px 14px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.dec td:first-child{font-weight:600;width:24%}
+.dec td:nth-child(2){color:var(--mut);width:24%}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;margin-top:64px;padding-top:44px;border-top:1px solid var(--line)}
+.next ol{margin:0;padding-left:20px;display:grid;gap:12px;font-size:17px}
+.foot{padding-top:0;font-size:14.5px;color:var(--mut);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
+.foot a{color:var(--ink)}
+@media(max-width:760px){.next{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dec thead{display:none}.dec tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.dec td{border:0;padding:2px 0;width:auto!important}}
+</style>
+
+
+<style>
+.uses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.uc{border-radius:22px;border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:10px}
+.uc .ico{width:34px;height:34px;border-radius:50%;background:var(--blue);position:relative}
+.uc .ico::after{content:"";position:absolute;right:-6px;top:-8px;width:9px;height:14px;border-radius:5px;background:var(--ink)}
+.uc h3{font-size:20px}
+.uc p{color:var(--mut);font-size:15px}
+.uc small{font-size:13.5px;color:var(--ink);font-weight:550;margin-top:auto}
+@media(max-width:960px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.uses{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<footer class="band foot"><div class="wrap"><p>Blank is a design concept by Kiran Panjwani.</p><div class="btns"><a class="btn" href="blank-demo.html" target="_blank" rel="noopener noreferrer">Try the demo</a><a class="btn alt" href="index.html" target="_blank" rel="noopener noreferrer">Back to Kiran Panjwani</a></div></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mini=(st,dark)=>{const g=st==='quiet'?'#7a7a7a':'#0b5cff';const fg=dark?'#f2f2f2':'#0b0b0b';const hand=st==='wants'?`<rect x="80" y="4" width="12" height="30" rx="6" fill="${fg}"/>`:'';const bell=st==='escalate'?`<circle cx="86" cy="16" r="13" fill="${fg}"/><path d="M80 21 Q80 10 86 9 Q92 10 92 21 Z" fill="${dark?'#0b0b0b':'#fff'}"/>`:'';const ring=(st==='speaking'||st==='escalate')?'<circle cx="50" cy="50" r="47" fill="none" stroke="#0b5cff" stroke-width="2" opacity=".6"/>':'';const eh=st==='quiet'?4:14,ey=st==='quiet'?47:(st==='wants'?36:40),dx=st==='wants'?3:0;const tilt=st==='curious'?'rotate(-9 50 50)':'';return `<svg viewBox="0 0 100 100" aria-hidden="true">${ring}${hand}${bell}<g transform="${tilt}"><circle cx="50" cy="50" r="38" fill="${g}"/><rect x="${37+dx}" y="${ey}" width="7" height="${eh}" rx="3.5" fill="#fff"/><rect x="${56+dx}" y="${st==='curious'?ey-3:ey}" width="7" height="${eh}" rx="3.5" fill="#fff"/></g></svg>`};
+
+const R=[['Group 1','prof','Professor is here','Talking with the group in person'],['Group 2','listening','Blank is listening','Group is moving on its own'],['Group 3','wants','Blank raised its hand','Spotted a disagreement'],['Group 4','escalate','Blank called the professor','Stuck for 12 minutes']];
+const seats=['left:6%;top:8%','right:6%;top:8%','left:6%;bottom:6%','right:6%;bottom:6%'];
+document.getElementById('rooms').innerHTML=R.map(r=>`<div class="rm${r[1]==='prof'?' prof':''}${r[1]==='escalate'?' alert':''}"><div class="hd">${r[0]}</div><div class="tbl"><div class="top-t">${r[1]==='prof'?'<div class="pf">Prof</div>':`<div style="width:62px;height:62px">${mini(r[1],false)}</div>`}</div>${seats.map(s=>`<span class="sd" style="${s}"></span>`).join('')}</div><div class="st-l">${r[2]}<small>${r[3]}</small></div></div>`).join('');
+
+const S=[
+ ['listening','Listening','Following along. Calm, present, not waiting to pounce.','#0b5cff','Following the conversation'],
+ ['curious','Curious','Something caught its attention. It tilts in, still quiet.','#0b5cff','Hmm. Two people are using different numbers'],
+ ['wants','Wants to speak','Hand up, with the reason showing. The group decides.','#0b5cff','Wants to ask: what would settle the disagreement?'],
+ ['speaking','Speaking','One short question, out loud or in the thread. Then back to listening.','#0b5cff','Asking one question, then handing it back'],
+ ['quiet','Waved off','The group said not now. It steps back and learns.','#8a8a8a','Understood. Stepping back for now'],
+ ['escalate','Calling the professor','The group is truly stuck. Blank briefs the professor.','#0b5cff','Sending the professor a short summary']
+];
+const face=document.getElementById('face'),why=document.getElementById('whyTxt'),ct=document.getElementById('ctrls');
+ct.insertAdjacentHTML('beforeend',S.map(s=>`<button class="stb" data-s="${s[0]}" aria-pressed="false"><i style="background:${s[3]}"></i><b>${s[1]}</b><span>${s[2]}</span></button>`).join(''));
+const set=k=>{const s=S.find(x=>x[0]===k);face.dataset.s=k;face.setAttribute('aria-label','Blank, '+s[1].toLowerCase());why.textContent=s[4];ct.querySelectorAll('.stb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k?'true':'false'))};
+ct.addEventListener('click',e=>{const b=e.target.closest('.stb');if(b)set(b.dataset.s)});
+set('listening');
+
+
+const T=[
+ ['case','Case discussion','One class, 20 minutes','Four students get a case and a question during class. The professor moves between tables.',[
+  ['Minute 0','Everyone reads the case. Nobody wants to speak first.',0],
+  ['Minute 6','Two of them disagree on the answer. Neither has evidence. The conversation loops.',0],
+  ['Minute 11','Two students haven\'t spoken at all. One suggests splitting the slides "to save time."',1],
+  ['Minute 15','Someone pastes the question into a chatbot. The group copies the answer.',1],
+  ['Minute 20','They present something polished. Nobody can explain why it\'s right. The professor was at another table the whole time.',1]]],
+ ['project','Semester project','12 weeks, build a product or solution','A team of five must find a real problem, design a solution and pitch it at the end of term.',[
+  ['Week 1','The team picks the first idea anyone suggests, to get started.',0],
+  ['Week 3','Meetings turn into task lists. Everyone works alone in a shared doc.',1],
+  ['Week 6','One person is carrying the project. Two others have quietly drifted.',1],
+  ['Week 9','Stuck on talking to real customers. Nobody wants to make the calls, so they ask AI to write the interview findings.',1],
+  ['Week 12','A beautiful deck for an idea nobody tested. The professor saw them twice, in office hours.',1]]],
+ ['online','Online discussion','One week, asynchronous','An online course asks each group to discuss a reading on a forum and reach a shared view by Sunday.',[
+  ['Monday','The prompt goes up. The group thread is empty for two days.',0],
+  ['Wednesday','Posts arrive as parallel monologues. "Great point, I agree." Nobody actually replies to anyone.',1],
+  ['Friday','A disagreement starts, then dies. There is no one to ask the next question.',1],
+  ['Saturday','A student has AI write their post to meet the word count.',1],
+  ['Sunday','Thirty posts, no conversation, no shared view. The instructor skims them the following week.',1]]]
+];
+const tabs=document.getElementById('tabs'),story=document.getElementById('story');
+tabs.style.display='none';T.length=1;
+tabs.innerHTML=T.map((t,i)=>`<button role="tab" id="tab-${t[0]}" data-i="${i}" aria-selected="false">${esc(t[1])}</button>`).join('');
+const show=i=>{const t=T[i];tabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i?'true':'false');b.tabIndex=j===i?0:-1});story.setAttribute('aria-labelledby','tab-'+t[0]);story.innerHTML=`<div><h3>${esc(t[1])}</h3><p class="meta">${esc(t[2])}</p><p class="meta" style="color:var(--ink)">${esc(t[3])}</p><div class="key2"><span><i></i>The group is moving</span><span><i class="k"></i>The group is stuck</span></div></div><div class="tl">${t[4].map(m=>`<div class="ti"><div class="dt"><i${m[2]?' class="k"':''}></i></div><div><b>${esc(m[0])}</b><p>${esc(m[1])}</p></div></div>`).join('')}</div>`};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=-1;if(e.key==='ArrowRight')n=(cur+1)%T.length;if(e.key==='ArrowLeft')n=(cur+T.length-1)%T.length;if(n>=0){e.preventDefault();show(n);tabs.children[n].focus()}});
+show(0);
+
+const links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))),prog=document.getElementById('prog');
+const onScroll=()=>{const y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?y/h*100:0)+'%';let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<140)cur=i});links.forEach((a,i)=>{const on=i===cur;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);}})};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>

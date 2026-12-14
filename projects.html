@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Projects | Kiran Panjwani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#ededed);--mut:light-dark(#5f5f5f,#a0a0a0);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f3f3f3,#1a1a1a);--band:light-dark(#111111,#1f1f1f)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;margin:0}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+a{color:inherit;text-underline-offset:4px}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.narrow{max-width:720px}
+
+
+.kp{background:light-dark(#fff3b0,#4a3f00);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 2px}
+.todo{display:block;border:2px dashed var(--mut);color:var(--mut);padding:10px 14px;margin:14px 0;font-size:15px;font-style:italic}
+.top .kp{color:#111}
+.draftbar{background:#fff3b0;color:#111;font-size:14px;padding:10px max(5vw,16px)}
+
+nav.crumbs{font-size:14px;padding-block:18px;color:#cfcfcf}
+nav.crumbs a{color:#fff}
+.top{background:var(--band);color:#f5f5f5;padding-bottom:40px}
+.top h1{font-size:clamp(44px,7vw,76px);margin-top:20px}
+.sub{font:500 21px/1.35 "Inter Tight",sans-serif;margin-top:14px;max-width:46ch;color:#e6e6e6}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin-top:34px}
+.meta div{border-top:2px solid #fff;padding-top:10px}
+.meta b{display:block;font:700 clamp(28px,3.6vw,42px)/1 "Inter Tight",sans-serif}
+.meta span{font-size:14px;color:#c4c4c4}
+
+section{padding-block:56px;border-bottom:1px solid var(--line)}
+.label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+section h2{font-size:clamp(28px,3.4vw,38px);margin-bottom:18px}
+section p{margin:0 0 14px}
+blockquote{margin:22px 0;padding-left:20px;border-left:3px solid var(--ink);font:400 22px/1.45 "DM Serif Display",Georgia,serif}
+
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:3px solid var(--ink)}
+.stage{padding:18px 18px 8px 0}
+.stage .n{font:700 14px "Inter Tight";color:var(--mut)}
+.stage h3{font-size:20px;margin:6px 0 8px}
+.stage p{font-size:15px;color:var(--mut);margin:0 0 8px}
+.stage .why{font-size:14px;border-top:1px solid var(--line);padding-top:8px;color:var(--ink)}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:10px}
+.three div{border-top:1px solid var(--line);padding-top:12px}
+.three h3{font-size:18px;margin-bottom:6px}
+.three p{font-size:15px;color:var(--mut)}
+
+.shot{background:var(--soft);border:1px solid var(--line);aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);font-size:14px;padding:20px;margin:24px 0 6px}
+.cap{font-size:13px;color:var(--mut);margin-bottom:10px}
+
+.roles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;margin-top:10px}
+.roles h3{font-size:18px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.roles ul{list-style:none;margin:0;padding:0}
+.roles li{padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+
+.measure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;margin-top:10px}
+.measure div{border-top:1px solid var(--line);padding-top:10px}
+.measure b{display:block;font:600 17px "Inter Tight"}
+.measure span{font-size:15px;color:var(--mut)}
+
+.next a{font-weight:600}
+footer{padding-block:40px;font-size:14px;color:var(--mut)}
+
+@media(max-width:860px){.meta,.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.three,.roles,.measure{grid-template-columns:minmax(0,1fr)}}
+.tline{margin-top:30px;border-left:3px solid var(--ink);padding-left:0}
+.st{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 32px;padding:20px 0 20px 28px;position:relative;border-bottom:1px solid var(--line)}
+.st::before{content:"";position:absolute;left:-9px;top:26px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.st .n{font:700 13px "Inter Tight";color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.st h3{font-size:22px;margin:4px 0 0}
+.st p{margin:0 0 8px}
+.st .what{color:var(--mut);font-size:16px}
+.logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.logos span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
+@media(max-width:760px){.st{grid-template-columns:minmax(0,1fr)}}
+figure{margin:22px 0 8px}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{font-size:13px;color:var(--mut);margin-top:6px}
+.st figure{margin:10px 0 4px}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.trio figure{margin:0}
+@media(max-width:760px){.trio{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.sitenav{background:#111;color:#f5f5f5;font:500 14px/1 Inter,Geist,system-ui,sans-serif;border-bottom:1px solid #2a2a2a}
+.sitenav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.sitenav a{color:#cfcfcf;text-decoration:none;padding:4px 0}
+.sitenav a:hover{color:#fff}
+.sitenav a[aria-current=page]{color:#fff;border-bottom:2px solid #fff}
+.sitenav .home{color:#fff;font-weight:650;margin-right:auto}
+</style>
+<style>
+.meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chg{list-style:none;margin:10px 0 0;padding:0;counter-reset:c}
+.chg>li{counter-increment:c;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;padding:18px 0;border-top:1px solid var(--line)}
+.chg>li::before{content:counter(c);font:700 22px/1.2 "Inter Tight",sans-serif;color:var(--mut)}
+.chg p{margin:0}
+.chg figure{margin:14px 0 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr)}}
+.lead{font:600 clamp(22px,2.6vw,28px)/1.3 "Inter Tight",sans-serif;margin:0 0 16px}
+</style>
+<style>
+.proj{padding-block:56px;border-bottom:1px solid var(--line)}
+.proj .yr{font-size:14px;font-weight:600;color:var(--mut)}
+.proj h2{font-size:clamp(28px,3.4vw,38px);margin:6px 0 14px}
+.proj .tags{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.proj .tags li{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
+.proj figure{margin:0 0 22px}
+.proj figure img{background:#fff}
+.proj .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.proj .pair{grid-template-columns:minmax(0,1fr)}}
+.proj p{margin:0 0 12px}
+.proj p b.l{display:block;font:600 13px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;border-radius:999px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:15px}
+.toc a{color:#fff}
+</style>
+<link rel="stylesheet" href="css/system.css">
+<body>
+
+<nav class="sitenav" aria-label="Site"><div class="in"><a href="index.html" class="home" target="_blank" rel="noopener noreferrer">Kiran Panjwani</a><a href="index.html#work" target="_blank" rel="noopener noreferrer">Work</a><a href="index.html#about" target="_blank" rel="noopener noreferrer">About</a><a href="projects.html" aria-current="page" target="_blank" rel="noopener noreferrer">Projects</a><a href="founderway.html" target="_blank" rel="noopener noreferrer">FounderWay</a><a href="blank-case-study.html" target="_blank" rel="noopener noreferrer">Blank</a><a href="blank-demo.html" target="_blank" rel="noopener noreferrer">Blank demo</a></div></nav>
+
+<header class="top pad">
+  <div class="wrap">
+    <h1>Projects</h1>
+    <nav class="toc" aria-label="Projects on this page"><a href="#yapship">Yapship</a><a href="#foundermatch">FounderMatch</a><a href="#squishloc">SquishLoc</a><a href="#funding">Funding impact study</a><a href="#grocery">Associate Mobility</a><a href="#marty">Marty 2.0</a><a href="#canvas">Expansion Canvas</a></nav>
+  </div>
+</header>
+
+<main>
+<section class="proj pad" id="yapship">
+  <div class="wrap narrow">
+    <div class="yr">2026 · designed and built it</div>
+    <h2>Yapship</h2>
+    <ul class="tags"><li>Communication</li><li>Human-AI relationships</li></ul>
+    <div class="pair"><figure><img src="img/yapship-landing.jpg" alt="Yapship landing page: You yap. We ship. A box to type or speak an idea" loading="lazy"><figcaption>Talk or type an idea; Yapship briefs it, drafts it and ships it.</figcaption></figure><figure><img src="img/yapship-yapbook.jpg" alt="The Yap Book, a grid of conversations turned into posts, with previews blurred" loading="lazy"><figcaption>The Yap Book. Previews blurred to protect the people in the conversations.</figcaption></figure></div>
+    <p><b class="l">Problem and people</b>Founders stay quiet online. Likes and comments make posting intimidating, so they lose the chance to build authority on what they're working on.</p><p><b class="l">What I built and why</b>Yapship turns everyday conversations into blog and LinkedIn posts. There's a fine line between AI writing for you and AI learning from you. We're building a voice print from a founder's own transcripts, so the context comes only from what they said, with nothing made up or added.</p><p><b class="l">Research and evidence</b>I use it on my mentoring and event conversations, and so does my team. A teammate found early drafts changed too much of her context; that's the problem the voice print is meant to fix.</p><p><b class="l">Impact</b>We've published 14 posts so far.</p><p><b class="l">Open question</b>But Yapship also researches how your conversation connects to what's happening in the world. That's what I'm testing now: <b>how much should AI add before it stops being your voice?</b></p><p><b class="l">What I learned</b>What I've learned so far is that as we write stories for users, it is very important to keep their voice print alive. That is why the next big thing we're working on is extracting your voice print from a couple of the conversations you upload. How do we make sure that voice print is reflected accurately in your writing and keeps your authenticity alive?</p>
+    <div class="btns"><a class="btn alt" href="https://www.yapship.com/" target="_blank" rel="noopener noreferrer">yapship.com</a></div>
+  </div>
+</section>
+
+<section class="proj pad" id="foundermatch">
+  <div class="wrap narrow">
+    <div class="yr">2024 to now · FounderWay</div>
+    <h2>FounderMatch</h2>
+    <ul class="tags"><li>Communication</li><li>Human-AI relationships</li></ul>
+    <div class="pair"><figure><img src="https://cdn.prod.website-files.com/687e49c64b602b389b49ac01/6888dad5b5d7e15b27952559_Founder%20Match.gif" alt="FounderMatch demo: choosing an event, viewing top matches and connecting with one" loading="lazy"><figcaption>Choose an event, see your top matches, connect.</figcaption></figure><figure><img src="https://cdn.prod.website-files.com/687e49c64b602b389b49ac01/6887a81b055643888a442332_FM.png" alt="Upcoming FounderMatch events, including Mentor Matching" loading="lazy"><figcaption>Upcoming FounderMatch events, including Mentor Matching.</figcaption></figure></div>
+    <p>In our role, we are constantly talking to colleges, universities and founders inside those ecosystems. A pattern kept coming up again and again: universities are siloed, and it's really hard for people to meet and collaborate across different innovation centers and departments. They needed a solution. This is what we gave our interns at an internal hackathon in January 2024, and FounderMatch was the solution that came out of it. We built it into the platform in 2025.</p>
+    <p><b class="l">Problem and people</b>We interviewed 80 schools, and about 30% of them said that students are siloed. FounderMatch was built as people came out of COVID, and we wanted to make sure there was more live, in person connection.</p><p><b class="l">What I built and why</b>FounderMatch connects people based on what they bring to the table, what they're looking for, how much time they want from a person, what stage of founder they want to help, and the interests and skills they're looking to be connected with. Attendees rated the conversation, not the person. Conferences, colleges and programs can host their own FounderMatch events.</p><p><b class="l">Impact</b>Piloted at TechCrunch San Francisco.</p><p><b class="l">What I learned</b>The onboarding process needed to be shorter for people to adopt a product like this and to make it sticky. Once you have the initial details, it's easier for people to come back to the product again and again.</p>
+    <div class="btns"><a class="btn alt" href="https://www.founderway.ai/foundermatch" target="_blank" rel="noopener noreferrer">FounderMatch</a></div>
+  </div>
+</section>
+
+<section class="proj pad" id="squishloc">
+  <div class="wrap narrow">
+    <div class="yr">2014 to 2018 · founder and designer</div>
+    <h2>SquishLoc</h2>
+    
+    <figure><img src="img/squishloc-prototypes.jpg" alt="SquishLoc parts laid out from the early prototype, through 3D printed parts, to injection molded samples" loading="lazy"><figcaption>From the early prototype, through 3D printed parts, to injection molded samples (Kickstarter, 2015).</figcaption></figure>
+    <p><b class="l">What I built and why</b>A reusable, collapsible storage pouch for travel and food: fill, fold, lock. The idea came from seeing a sealed vacuum cleaner bag.</p><p><b class="l">Research and evidence</b>I prototyped it in Rhino and SolidWorks with 3D printing, pressure-tested it, and took it on a flight to check for leaks.</p><p><b class="l">Impact</b>201 backers funded it on Kickstarter (CA$8,727 on a CA$8,000 goal); it later sold on Amazon and was named a Top 20 product at Collision.</p><p><b class="l">What I learned</b>Building the product and taking it into production came naturally to me. Finding manufacturers and distribution was the harder part: how do you bring a product to market, and where will your customers find it? In 2014, when I launched this idea, this was not a normal product. Today pouches are easy to find on shelves, with baby food and yogurt pouches everywhere, but back then they were not in the market, so it was newer for users to adopt. I wish I had stuck to the hiking and camping market, gone the REI route, launched it there and kept it there.</p>
+    <div class="btns"><a class="btn alt" href="https://www.kickstarter.com/projects/40201441/squishloc-on-the-go-storage" target="_blank" rel="noopener noreferrer">Kickstarter</a></div>
+  </div>
+</section>
+
+<section class="proj pad" id="funding">
+  <div class="wrap narrow">
+    <div class="yr">2017 · MaRS Discovery District</div>
+    <h2>The impact of funding programs on funded ventures</h2>
+    
+    <figure><img src="img/funding-study-chart.jpg" alt="Line chart of funded ventures by survival status, by funding year from 2007 to 2015" loading="lazy"><figcaption>Funded ventures by survival status, by funding year.</figcaption></figure>
+    <p><b class="l">Research and evidence</b>A study of eight years of MaRS funding programs (2007 to 2015): 362 projects, $8.1M, 282 Ontario ventures. Using CRM, survey and public data, I tracked survival, jobs, funding and revenue.</p><p><b class="l">Impact</b>Funded ventures created 678 net new jobs and raised $179M afterward.</p><p><b class="l">What I learned</b>The hardest thing was gathering data. Once people leave your ecosystem, it is very hard to track founders and get them to answer any kind of survey or questions. We see that in a lot of accelerators and incubators trying to measure attribution of service and success. One of the biggest learnings was that when founders are intercepted at the right time, and the right talent pool is brought inside their company to help them accelerate, they have a higher chance of survival and success.</p>
+    
+  </div>
+</section>
+
+<section class="proj pad" id="grocery">
+  <div class="wrap narrow">
+    <div class="yr">Ahold Delhaize, Propulsion Labs · Oct 2021 to Mar 2023 · Manager, Innovation Products and Services</div>
+    <h2>Associate Mobility: design research in grocery stores</h2>
+    <ul class="tags"><li>Communication</li></ul>
+    <figure><img src="img/am-communication.svg" alt="How communication flows in a store: from the corporate office and district managers down to store managers, department managers and associates through email, calls, the intranet and printed notices. Associates talk to each other informally. The only way back up is an annual survey." loading="lazy"><figcaption>How communication flows in a store, simplified.</figcaption></figure>
+    <figure><img src="img/am-frontend.svg" alt="The front end of a store: the store manager supports the front end manager, who manages front end and customer service associates. They serve customers, use registers, carts and bags, and get training and news from the home office through a store computer." loading="lazy"><figcaption>The front end of a store, simplified.</figcaption></figure>
+    <p><b class="l">Research and evidence</b>My team ran 84 interviews with associates across 4 stores and watched each role on the floor.</p><p><b class="l">What I built and why</b>We took what we learned through storyboards, prototypes and user tests to a design IT built on store handhelds.</p><p><b class="l">What I learned</b>Not every problem's solution is handing a device to a user. Not every department can be automated or operationalized the way management would think. It's about the user, the associate working behind the counter or stocking shelves. Keeping them at the center of building a product matters more, because you will not get stickiness in a product without the customer in it.</p>
+  </div>
+</section>
+
+<section class="proj pad" id="marty">
+  <div class="wrap narrow">
+    <div class="yr">Ahold Delhaize, Propulsion Labs · Jan to Apr 2022 · Manager, Innovation Products and Services</div>
+    <h2>Marty 2.0</h2>
+    <ul class="tags"><li>Human-AI relationships</li></ul>
+    <figure><img src="img/marty-flow.svg" alt="How Marty 2.0 works: the store robot's cameras read shelf tags and spot empty shelves; image processing reads prices and gaps; these are compared against price and promo data, product details, shelf layouts and stock on hand, with daily price changes feeding in; the results go back to the store as an aisle by aisle fix list for associates, tags to reprint, and reports for store managers." loading="lazy"><figcaption>How Marty 2.0 works, simplified.</figcaption></figure>
+    <p><b class="l">What I built and why</b>We gave Stop &amp; Shop's store robot cameras to read shelf tags, find gaps and catch wrong prices, then send associates an aisle by aisle list to fix.</p><p><b class="l">Impact</b>Tested in 6 stores. Across my time at Ahold Delhaize, I also ran 15 pilots against a clear cost test; 3 scaled.</p><p><b class="l">What I learned</b>We quickly learned that Marty can generate a lot of noise from walking around the store and figuring out which shelves have mispriced tags, gaps and what stock is available, and from connecting that to our out of stock inventory system. How do you automate inventory reordering, or suggest reorders for our store managers? We really had to figure out what is a priority, and walk in the shoes of the associate who actually does this manually, to fully tune the algorithm to prioritize what needs to be done.</p>
+  </div>
+</section>
+
+<section class="proj pad" id="canvas">
+  <div class="wrap narrow">
+    <div class="yr">2018 · MaRS Discovery District, published 2019 with Export Development Canada</div>
+    <h2>International Expansion Scoping Canvas</h2>
+    
+    <figure><img src="img/expansion-canvas.jpg" alt="The International Expansion Scoping Canvas, a one page set of questions on goals, team, technology, market need and risks" loading="lazy"></figure>
+    <p><b class="l">Research and evidence</b>I interviewed about a dozen Canadian tech companies that had expanded abroad.</p><p><b class="l">What I built and why</b>I turned what they told me into a one page canvas for ventures planning a move.</p><p><b class="l">Impact</b>MaRS and Export Development Canada later expanded it into a published playbook.</p><p><b class="l">What I learned</b>The canvas works really well for companies that are going from growth to scale, but so much more happens around the numbers game that it does not cover. If I were to enhance it, I would talk about how the numbers make sense in terms of bottom line revenue, customer acquisition costs and marketing costs in a new territory, and maybe build a financial model to go along with the canvas to help understand the cost and the ROI of expansion.</p>
+    <div class="btns"><a class="btn alt" href="https://docs.google.com/document/d/1UB4A1PHH2bwlgomnDxL-GUkX58v7PHAi8EHbNgNWWW0/edit" target="_blank" rel="noopener noreferrer">The canvas</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="pad"><div class="wrap btns"><a class="btn" href="index.html" target="_blank" rel="noopener noreferrer">Back to Kiran Panjwani</a></div></footer>
+
+</body>
+</html>

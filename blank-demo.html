@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Blank classroom demo | Kiran Panjwani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#ededed);--mut:light-dark(#5f5f5f,#a0a0a0);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f3f3f3,#1a1a1a);--green:light-dark(#111111,#1f1f1f);--chalk:#ffffff;--ai:light-dark(#ffffff,#111111);--aiedge:light-dark(#111111,#d6d6d6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--green);color:#f4f7f5;padding-block:28px 22px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.top h1{font-size:clamp(34px,5vw,48px)}
+.top h1 span{color:var(--chalk)}
+.top p{margin:10px 0 0;max-width:56ch;color:#d4d4d4}
+.small{font-size:13px;color:#a3a3a3;margin-top:8px!important}
+.ctrl{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#111;color:#f4f7f5;border-top:1px solid #333;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center}
+.ctrl .row{grid-column:2;grid-row:1/3}
+.ctrl .stepcount{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a3a3a3}
+
+.stepname{font:600 19px/1.2 "Inter Tight",sans-serif}
+.stepnote{font-size:14px;color:#d4d4d4;margin:2px 0 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dots{display:none}
+.dots button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#f4f7f5;font:600 12px Inter;cursor:pointer;padding:0}
+.dots button.on{background:var(--chalk);color:#111;border-color:var(--chalk)}
+.dots button.done{background:rgba(255,255,255,.22)}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#f4f7f5;font:600 15px Inter;cursor:pointer}
+.btn.go{background:var(--chalk);border-color:var(--chalk);color:#111}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,.dots button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;padding-block:28px 48px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ph h2{font-size:18px}
+.ph .who{display:flex;flex:none;padding-left:6px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 13px Inter;flex:none;border:2px solid var(--bg)}
+.ph .who .av{margin-left:-6px}
+.feed{height:min(62vh,560px);overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg .b{background:var(--soft);border-radius:4px 14px 14px 14px;padding:10px 14px;max-width:85%}
+.msg .n{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.msg.ai .b{background:var(--ai);border:1px solid var(--aiedge)}
+.ai .av,.who .av:last-child{background:var(--green);color:var(--chalk);font-family:"Inter Tight"}
+.tag{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 8px}
+.new{animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.case{border:1px solid var(--aiedge);background:var(--ai);border-radius:14px;padding:16px 18px}
+.case h3{font-size:20px;margin:4px 0 8px}
+.case .meta{font-size:13px;color:var(--mut)}
+.case ul{margin:10px 0 0;padding-left:18px}
+.log{border:2px dashed var(--aiedge);border-radius:14px;padding:14px 18px;background:var(--bg)}
+.log h3{font-size:17px;margin-bottom:8px}
+.log dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.log dt{font-weight:600;font-size:14px;color:var(--mut)}
+.log dd{margin:0}
+.voice{border-radius:14px;background:var(--green);color:#f4f7f5;padding:16px 18px}
+.wave{display:flex;gap:4px;align-items:center;height:44px;margin:10px 0}
+.wave i{display:block;width:5px;border-radius:3px;background:var(--chalk);animation:w 1.1s ease-in-out infinite}
+@keyframes w{0%,100%{height:8px}50%{height:40px}}
+.voice q{display:block;font:500 18px/1.4 "Inter Tight",sans-serif}
+.empty{color:var(--mut);margin:auto;text-align:center;max-width:30ch}
+.prof{padding:18px;display:grid;gap:22px}
+.sec h3{font-size:15px;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--soft);border-radius:12px;padding:12px}
+.kpi b{display:block;font:700 34px/1 "Inter Tight",sans-serif}
+.kpi span{font-size:13px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:52px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:14px;margin-bottom:8px}
+.track{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.fill{height:100%;border-radius:6px;transition:width .5s}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+.ladder{display:grid;gap:6px}
+.rung{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.rung.hit{color:var(--ink);background:var(--soft)}
+.rung.now{border-color:var(--ink);background:var(--ai);color:var(--ink);font-weight:600}
+.rung em{font-style:normal;width:20px;height:20px;border-radius:50%;border:2px solid currentColor;flex:none}
+.rung.hit em,.rung.now em{background:var(--ink);border-color:var(--ink)}
+.sig{display:flex;gap:10px;font-size:14px;padding:8px 0;border-top:1px solid var(--line)}
+.sig:first-of-type{border-top:0}
+.sig s{text-decoration:none;flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
+.watch{background:transparent;border:2px solid var(--mut)}.ok{background:var(--ink)}
+.note{font-size:13px;color:var(--mut)}
+.story{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,64px)}
+.story h2{font-size:clamp(28px,3.6vw,38px);max-width:22ch}
+.lede{font-size:18px;max-width:62ch;margin:14px 0 0}
+.by{font-size:14px;color:var(--mut);margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;margin-top:36px}
+.two h3,.fit h3,.path h3{font-size:20px;margin-bottom:12px}
+.hyp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.hyp b{font:700 20px/1.3 "Inter Tight",sans-serif;color:var(--ink)}
+.hyp p{margin:0}
+.arms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+.arm{border-radius:12px;padding:12px;background:var(--soft);font-size:14px}
+.arm.us{background:var(--ai);border:1px solid var(--aiedge)}
+.arm strong{display:block;font-size:15px;margin-bottom:2px}
+.m{margin:0;padding-left:18px}
+.m li{margin-bottom:6px}
+.fitband{background:var(--green);color:#f4f7f5;padding-block:clamp(32px,4vw,56px)}
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.fit div{border-top:3px solid var(--chalk);padding-top:14px}
+.fit p{margin:0;color:#d4d4d4}
+.fitband h2{font-size:clamp(26px,3.2vw,34px)}
+.path ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.path li{position:relative;padding:22px 16px 0 0;border-top:4px solid var(--line)}
+.path li::before{content:"";position:absolute;top:-12px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.path li.next{border-top-style:dashed}
+.path li.next::before{border-color:var(--mut);border-style:dashed}
+.path b{display:block;font:600 17px/1.3 "Inter Tight",sans-serif;margin-bottom:4px}
+.path span{font-size:14px;color:var(--mut)}
+@media(max-width:900px){.head,.main,.two{grid-template-columns:minmax(0,1fr)}.fit,.path ol{grid-template-columns:minmax(0,1fr)}.path li{border-top:0;border-left:4px solid var(--line);padding:0 0 22px 22px}.path li.next{border-left-style:dashed}.path li::before{top:0;left:-12px}}
+@media(max-width:600px){.arms{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.msg .b{max-width:100%}.feed{padding:14px}.btn{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.new,.wave i{animation:none}.wave i{height:24px}.fill{transition:none}}
+.kp{background:#fff3b0;color:#111;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.fbtns{display:flex;flex-wrap:wrap;gap:10px}
+.fbtn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;padding:11px 20px;border-radius:999px}
+.fbtn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+@media(max-width:600px){.ctrl{grid-template-columns:minmax(0,1fr)}.ctrl .row{grid-column:1;grid-row:auto}}
+
+.demo{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:32px;padding-block:28px 48px;align-items:start}
+.stage{position:sticky;top:12px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+.stage .feed{height:calc(100vh - 110px);max-height:680px}
+.stage aside{max-height:calc(100vh - 24px);overflow:auto}
+.railhint{font-size:14px;color:var(--mut);margin:0 0 18px}
+.railin{position:relative;padding-left:34px}
+.railin::before{content:"";position:absolute;left:10px;top:6px;bottom:0;width:2px;background:var(--line)}
+.rdot{position:absolute;left:3px;top:0;width:16px;height:16px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--bg);transition:transform .35s ease;z-index:1}
+.rail{list-style:none;margin:0;padding:0}
+.rail li{min-height:62vh;position:relative;cursor:pointer}
+.rail li:last-child{min-height:72vh}
+.rail li::before{content:"";position:absolute;left:-29px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.rail .sn{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.rail h3{font-size:19px;margin:4px 0 6px;color:var(--mut);transition:color .3s}
+.rail p{margin:0;font-size:15px;color:var(--mut)}
+.rail li.on h3{color:var(--ink)}
+.rail li.on p{color:var(--ink)}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr)}.stage aside{display:none}.demo>aside{display:block;grid-column:1/-1;margin-top:24px}}
+@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr);gap:0}.stage{order:-1;top:0;z-index:5;background:var(--bg);padding-top:8px}.stage .feed{height:38vh}.stage .ph{padding:10px 14px}.rail li{min-height:40vh}.rail li:first-child{padding-top:18vh}.railwrap{padding-top:20px}}
+</style>
+<style>
+.sitenav{background:#111;color:#f5f5f5;font:500 14px/1 Inter,Geist,system-ui,sans-serif;border-bottom:1px solid #2a2a2a}
+.sitenav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.sitenav a{color:#cfcfcf;text-decoration:none;padding:4px 0}
+.sitenav a:hover{color:#fff}
+.sitenav a[aria-current=page]{color:#fff;border-bottom:2px solid #fff}
+.sitenav .home{color:#fff;font-weight:650;margin-right:auto}
+</style>
+</head>
+<link rel="stylesheet" href="css/system.css">
+<body>
+<nav class="sitenav" aria-label="Site"><div class="in"><a href="index.html" class="home" target="_blank" rel="noopener noreferrer">Kiran Panjwani</a><a href="index.html#work" target="_blank" rel="noopener noreferrer">Work</a><a href="index.html#about" target="_blank" rel="noopener noreferrer">About</a><a href="projects.html" target="_blank" rel="noopener noreferrer">Projects</a><a href="founderway.html" target="_blank" rel="noopener noreferrer">FounderWay</a><a href="blank-case-study.html" target="_blank" rel="noopener noreferrer">Blank</a><a href="blank-demo.html" aria-current="page" target="_blank" rel="noopener noreferrer">Blank demo</a></div></nav>
+<header class="top pad">
+  <div class="wrap">
+    <div>
+      <h1>Blank<span>.</span> One AI seat at the group table</h1>
+      <p>An AI that never gives the answer. It works a live, current case with a student group, names the disagreements already in the room, draws in quiet voices, and asks the question that moves the thinking forward.</p>
+      <p class="small"><b>How to use it:</b> scroll down. The steps on the left move the conversation forward, and the group chat and professor view update as you go. Students, course and business are sample.</p>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main class="pad">
+  <div class="wrap demo">
+    <div class="railwrap"><p class="railhint">Scroll down to move through the conversation, or click a step.</p><div class="railin"><span class="rdot" id="rdot" aria-hidden="true"></span><ol class="rail" id="rail"></ol></div></div>
+    <div class="stage">
+    <section class="panel" aria-label="Group room">
+      <div class="ph"><h2>Group 3 room, Intro to Entrepreneurship</h2><div class="who" id="who"></div></div>
+      <div class="feed" id="feed"></div>
+    </section>
+    <aside class="panel" aria-label="Professor view">
+      <div class="ph"><h2>Professor view</h2><span class="note">Updates as the group works</span></div>
+      <div class="prof">
+        <div class="kpis">
+          <div class="kpi"><b id="kA">0</b><span>answers given by Blank</span></div>
+          <div class="kpi"><b id="kQ">0</b><span>questions Blank asked</span></div>
+        </div>
+        <div class="sec"><h3>Who is contributing</h3><div id="bars"></div><div class="note">Share of words posted by students</div></div>
+        <div class="sec"><h3>Depth of the group's thinking</h3><div class="ladder" id="ladder"></div></div>
+        <div class="sec"><h3>Early signals</h3><div id="sig"></div></div>
+      </div>
+    </aside>
+    </div>
+  </div>
+</main>
+
+<section class="story pad">
+  <div class="wrap">
+    <h2>Why build an AI that refuses to answer</h2>
+    <p class="lede">Students now learn alone with AI that hands them answers, or in classrooms where AI is kept out entirely. Neither prepares them for work where the job is knowing what to ask AI and what to own as the human in the loop. Blank tests a third option: one AI that sits with the whole group and only asks.</p>
+    <p class="lede">Most AI right now is single player and multi agent: every person has multiple agents running in chatbots. What Blank suggests is one agent with many players, which makes it multiplayer.</p>
+    <p class="by">Kiran Panjwani, cofounder and CEO of FounderWay</p>
+    <div class="two">
+      <div>
+        <h3>Hypotheses</h3>
+        <div class="hyp"><b>H1</b><p>An AI that asks and never answers keeps the productive struggle of learning, and moves groups from opinions to evidence to a plan they can test.</p></div>
+        <div class="hyp"><b>H2</b><p>An AI that sees the whole group can name disagreements and draw in quiet members, so participation becomes more even.</p></div>
+        <div class="hyp"><b>H3</b><p>Live cases from current businesses, written this week instead of years ago, make the work feel real and carry over to life after graduation.</p></div>
+        <div class="hyp"><b>H4</b><p>Professors who keep AI out of class will let it in when it cannot do the students' work for them.</p></div>
+      </div>
+      <div>
+        <h3>How I would test it</h3>
+        <p style="margin:0 0 12px">Student groups work the same live case under three conditions.</p>
+        <div class="arms">
+          <div class="arm"><strong>No AI</strong>Group works alone</div>
+          <div class="arm"><strong>Answering AI</strong>A standard assistant in the room</div>
+          <div class="arm us"><strong>Blank</strong>Asks, never answers</div>
+        </div>
+        <ul class="m">
+          <li><strong>Depth of thinking:</strong> transcripts coded on the four rungs shown in the professor view</li>
+          <li><strong>Evenness:</strong> how equally words and ideas are spread across members</li>
+          <li><strong>Transfer:</strong> an individual task a week later, done without AI</li>
+          <li><strong>Adoption:</strong> interviews with professors on whether they would use each condition in their own course</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fitband pad">
+  <div class="wrap">
+    <h2>Where this fits at the Media Lab</h2>
+    <div class="fit">
+      <div><h3>Cyborg Psychology</h3><p>When AI supports learning and when it replaces the struggle learning depends on.</p></div>
+      <div><h3>Center for Constructive Communication</h3><p>Surfacing disagreement in a group and making sure every voice is heard, with an AI that facilitates rather than decides.</p></div>
+      <div><h3>Personal Robots</h3><p>A social AI that collaborates with people to help them learn, including voice mode at a physical table.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="story pad path">
+  <div class="wrap">
+    <h3>How I got here</h3>
+    <ol>
+      <li><b>FounderWay, guidance only</b><span>Built an AI-native platform for founders, starting with step by step guidance</span></li>
+      <li><b>Learning how people learn</b><span>Founders did not all want the same path, so we added Ace Chat, workflows and perks</span></li>
+      <li><b>Into the classroom</b><span>A university course pilot of FounderWay begins January 2027</span></li>
+      <li class="next"><b>Blank, multiplayer</b><span>One AI for the whole group, studied as research at the Media Lab</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="pad" style="padding-block:32px;border-top:1px solid var(--line)"><div class="wrap fbtns"><a class="fbtn" href="blank-case-study.html" target="_blank" rel="noopener noreferrer">Read the Blank case study</a><a class="fbtn alt" href="index.html" target="_blank" rel="noopener noreferrer">Back to Kiran Panjwani</a></div></footer>
+
+<script>
+{
+const P={maya:{n:'Maya',c:'#2b2b2b'},leo:{n:'Leo',c:'#555555'},priya:{n:'Priya',c:'#747474'},sam:{n:'Sam',c:'#8f8f8f'}};
+const RUNGS=['Asking for the answer','Stating opinions','Comparing evidence','Designing a test'];
+const steps=[
+ {t:'1. A live case arrives',d:'Blank posts a case written this week from a local business, not a case study from years ago.',add:[{w:'blank',k:'case'}],depth:-1,sig:[]},
+ {t:'2. A student asks for the answer',d:'Leo does what most students do with AI: asks it to solve the problem for them.',add:[{w:'maya',x:'I think $29 is too cheap. People pay that for a single tune up.'},{w:'priya',x:'My numbers say they break even around $34 a month per member.'},{w:'leo',x:'@Blank can you just tell us the right price so we can write it up?'}],depth:0,sig:[['watch','Sam has not posted in 12 minutes']]},
+ {t:'3. Blank asks instead of answering',d:'Blank holds back the answer. It names the disagreement already in the room and hands it back to the group.',add:[{w:'blank',q:1,x:"I won't pick a price for you. But notice that Maya and Priya already disagree: one is reasoning from what customers pay today, the other from the shop's costs. What would you need to know about Harbor's customers to settle it?",tag:'Asked, not answered'}],depth:1,sig:[['watch','Sam has not posted in 15 minutes'],['ok','Group asked for an answer and was redirected']]},
+ {t:'4. Drawing in the quiet voice',d:'The group starts comparing evidence. Blank notices Sam has been silent and invites him in with a specific, low stakes question.',add:[{w:'priya',x:'How often members actually come in. If it is twice a year, $29 is a gift to them.'},{w:'maya',x:'And whether they would switch from paying per repair at all.'},{w:'blank',q:1,x:"Sam, you've been reading along. Of the assumptions on the table, which one would you test first?",tag:'Invited a quiet member'}],depth:2,sig:[['ok','Blank invited Sam into the discussion'],['ok','Group is comparing evidence, not opinions']]},
+ {t:'5. The thinking gets deeper',d:'Sam reframes the whole problem. Blank raises the bar again by asking for a test the group can actually run.',add:[{w:'sam',x:'Honestly, whether the 38 people on the waitlist want a subscription or just cheaper repairs. Those are different businesses.'},{w:'blank',q:1,x:"That's a sharper question than price. How could you test it with the owner this week, in under an hour?",tag:'Raised the bar'},{w:'leo',x:'Text the waitlist two options and see which one they pick. I can draft it tonight.'}],depth:3,sig:[['ok','All four members have contributed'],['ok','Sam raised the question the group is now working on']]},
+ {t:'6. The group owns the plan',d:'Blank keeps the notes, never the answer. The decision log is written from what students said.',add:[{w:'blank',k:'log'}],depth:3,sig:[['ok','Group has a testable plan with owners'],['ok','No answer was supplied by AI']]},
+ {t:'7. Voice mode, in the room',d:'The same seat works at a physical table. Blank listens and speaks only when the group stalls or asks.',add:[{w:'blank',k:'voice',q:1}],depth:3,sig:[['ok','In person session, transcript saved for the group'],['ok','No answer was supplied by AI']]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let i=0;
+const av=w=>w==='blank'?'<div class="av">B</div>':`<div class="av" style="background:${P[w].c}">${P[w].n[0]}</div>`;
+function block(m){
+  if(m.k==='case')return `<div class="case"><div class="meta">Live case from Blank, posted Monday</div><h3>Harbor Bike Co.: should they launch a membership?</h3><div>A two person bike repair shop wants to offer a $29 a month tune up membership. 38 people joined the waitlist in its first week.</div><ul><li>Due Friday: a recommendation, and the one test you would run first</li><li>The owner is available for one call this week</li></ul></div>`;
+  if(m.k==='log')return `<div class="log"><h3>Group decision log, kept by Blank</h3><dl><dt>Question</dt><dd>Do waitlist members want a subscription, or just cheaper repairs? (Sam)</dd><dt>Test</dt><dd>Text all 38 members two options and compare picks (Leo drafts tonight)</dd><dt>Owner call</dt><dd>Ask how often regulars come in today (Priya)</dd><dt>Still open</dt><dd>Price stays open until the test is back: $29 or $34 depends on visit frequency (Maya, Priya)</dd></dl></div>`;
+  if(m.k==='voice')return `<div class="voice"><div class="note" style="color:#cfcfcf">Voice mode, Thursday's in person session. Blank is listening at the table.</div><div class="wave" aria-hidden="true">${Array.from({length:22},(_,j)=>`<i style="animation-delay:${(j*67%900)/1000}s"></i>`).join('')}</div><q>Before you vote on the price, can each of you say what result from the text test would change your mind?</q></div>`;
+  return `<div class="msg${m.w==='blank'?' ai':''}">${av(m.w)}<div class="b"><div class="n">${m.w==='blank'?'Blank':P[m.w].n}</div>${esc(m.x)}${m.tag?`<div><span class="tag">${esc(m.tag)}</span></div>`:''}</div></div>`;
+}
+$('who').innerHTML=Object.keys(P).map(av).join('')+av('blank');
+$('rail').innerHTML=steps.map((s,j)=>`<li data-j="${j}"><div class="sn">Step ${j+1} of ${steps.length}</div><h3>${esc(s.t.replace(/^\d+\.\s*/,''))}</h3><p>${esc(s.d)}</p></li>`).join('');
+function render(){
+  const s=steps[i],shown=steps.slice(0,i+1);
+  $('feed').innerHTML=shown.map((st,j)=>st.add.map(m=>j===i?block(m).replace(/^<div class="/,'<div class="new '):block(m)).join('')).join('');
+  
+  const msgs=shown.flatMap(st=>st.add);
+  $('kA').textContent=0;
+  $('kQ').textContent=msgs.filter(m=>m.q).length;
+  const words={};Object.keys(P).forEach(k=>words[k]=0);
+  msgs.forEach(m=>{if(P[m.w])words[m.w]+=m.x.split(/\s+/).length});
+  const tot=Object.values(words).reduce((a,b)=>a+b,0);
+  $('bars').innerHTML=Object.keys(P).map(k=>{const v=tot?Math.round(words[k]/tot*100):0;return `<div class="bar"><span>${P[k].n}</span><div class="track"><div class="fill" style="width:${v}%;background:${P[k].c}"></div></div><span class="v">${v}%</span></div>`}).join('');
+  $('ladder').innerHTML=RUNGS.map((r,j)=>`<div class="rung${j===s.depth?' now':j<s.depth?' hit':''}"><em></em>${r}</div>`).reverse().join('');
+  $('sig').innerHTML=s.sig.length?s.sig.map(([c,x])=>`<div class="sig"><s class="${c}"></s><span>${esc(x)}</span></div>`).join(''):'<div class="note">Nothing yet. Signals appear as the group works.</div>';
+  document.querySelectorAll('#rail li').forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i){b.setAttribute('aria-current','step');$('rdot').style.transform='translateY('+(b.offsetTop+0)+'px)'}else b.removeAttribute('aria-current')});
+  {const f=$('feed'),n=f.querySelector('.new');f.scrollTop=n?Math.max(0,n.offsetTop-f.offsetTop-12):f.scrollHeight;}
+}
+const go=j=>{if(j===i)return;i=j;render()};
+const lis=[...document.querySelectorAll('#rail li')];
+if(matchMedia('(max-width:980px)').matches){const a=document.querySelector('.stage aside');a.querySelector('.ph .note').textContent='Where the group ended up, after step 7';document.querySelector('.demo').appendChild(a)}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)go(+e.target.dataset.j)})},{rootMargin:matchMedia('(max-width:760px)').matches?'-68% 0px -27% 0px':'-40% 0px -55% 0px'});
+lis.forEach(li=>io.observe(li));
+$('rail').onclick=e=>{const li=e.target.closest('li');if(li)li.scrollIntoView({behavior:'smooth',block:matchMedia('(max-width:760px)').matches?'end':'center'})};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const j=Math.max(0,Math.min(steps.length-1,i+(e.key==='ArrowRight'?1:-1)));lis[j].scrollIntoView({behavior:'smooth',block:'center'})}});
+render();
+}
+</script>
+</body>
+</html>

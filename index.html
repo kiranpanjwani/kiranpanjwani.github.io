@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kiran Panjwani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#111111,#ededed);--mut:light-dark(#5f5f5f,#a0a0a0);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f3f3f3,#1a1a1a);--band:light-dark(#111111,#1f1f1f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#f5f5f5;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:36px}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 56px;align-items:end}
+.top h1{font-size:clamp(40px,6vw,64px)}
+.role{font:500 20px/1.3 "Inter Tight",sans-serif;margin-top:12px}
+.top p{margin:12px 0 0;max-width:54ch;color:#d4d4d4}
+.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:15px}
+.links a{color:#fff;text-underline-offset:4px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.figs div{border-top:2px solid #fff;padding-top:10px}
+.figs b{display:block;font:700 clamp(34px,4.4vw,50px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:#c4c4c4}
+.tl{padding-block:clamp(40px,5vw,72px) 48px}
+.tlhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:2;padding-block:12px;border-bottom:1px solid var(--line)}
+.tlhead h2{font-size:clamp(30px,4vw,44px)}
+.tlhead p{margin:6px 0 0;color:var(--mut)}
+.layers{display:flex;gap:8px;flex-wrap:wrap}
+.layers button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px Inter;cursor:pointer}
+.layers button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.layers button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.layers small{font-weight:500;opacity:.7}
+.mk{width:12px;height:12px;flex:none;display:inline-block}
+.mk.career{border-radius:50%;background:currentColor}
+.mk.athlete{border-radius:50%;border:3px solid currentColor}
+.mk.travel{transform:rotate(45deg) scale(.85);background:currentColor}
+.mk.education{border-radius:2px;background:currentColor}
+.flags{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.flags span{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500}
+.flags svg{width:27px;height:18px;border-radius:2px;box-shadow:0 0 0 1px var(--line);flex:none}
+.line{position:relative;margin-top:24px}
+.line::before{content:"";position:absolute;left:162.5px;top:0;bottom:0;width:3px;background:var(--ink)}
+.it{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s ease,opacity .45s ease}
+.it.off{grid-template-rows:0fr;opacity:0}
+.in{overflow:hidden}
+.row{display:grid;grid-template-columns:140px 48px minmax(0,1fr);gap:0 0;padding:14px 0}
+.when{font:700 17px/1.3 "Inter Tight",sans-serif;text-align:right;padding-right:18px;padding-top:2px}
+.dot{position:relative}
+.dot .mk{position:absolute;left:16px;top:6px;width:16px;height:16px;color:var(--ink);background-clip:padding-box;box-shadow:0 0 0 4px var(--bg)}
+.dot .mk.athlete{background:var(--bg)}
+.dot .mk.life{border-radius:2px;background:var(--bg);border:3px solid var(--ink)}
+.dot .mk.next{border-radius:50%;background:var(--bg);border:3px dashed var(--mut)}
+.body{max-width:640px}
+.tag{font-size:12px;font-weight:600;color:var(--mut);margin-bottom:2px}
+.body h3{font-size:20px}
+.org{font-size:14px;font-weight:600;margin-top:3px}
+.body p{margin:6px 0 0;color:var(--mut)}
+.body ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.body li{margin-bottom:3px}
+.check{font-size:13px;color:var(--mut);font-style:italic;margin-top:6px}
+.city .row{padding:30px 0 10px}
+.city .when{color:var(--mut);font-weight:600;font-size:15px;padding-top:12px}
+.flag{position:absolute;left:7px;top:4px;width:34px;height:23px;border-radius:3px;box-shadow:0 0 0 1px var(--line),0 0 0 5px var(--bg);overflow:hidden;display:block}
+.cname{font:400 clamp(30px,3.6vw,40px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.01em}
+.cname em{font-style:italic;color:var(--mut);font-size:.6em;margin-left:8px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 56px;padding-block:40px 64px;border-top:1px solid var(--line)}
+.cols h2{font-size:26px;margin-bottom:14px}
+.now div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:4px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.now b{font:600 17px/1.3 "Inter Tight",sans-serif}
+.now p{margin:0}
+.comm{list-style:none;margin:0;padding:0}
+.comm li{padding:12px 0;border-top:1px solid var(--line)}
+.comm li span{display:block;font-size:14px;color:var(--mut)}
+@media(max-width:900px){.head,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.line::before{left:16.5px}.row{grid-template-columns:48px minmax(0,1fr)}.row .when{grid-column:2;grid-row:1;text-align:left;padding:0 0 4px;font-size:15px}.row .dot{grid-column:1;grid-row:1/3}.row .body{grid-column:2}.dot .mk{left:10px}.flag{left:1px}.city .when{padding-top:0}.now div{grid-template-columns:minmax(0,1fr)}.tlhead{position:static}}
+@media(prefers-reduced-motion:reduce){.it{transition:none}}
+
+.draftbar{background:#fff3b0;color:#111;font-size:14px;padding:10px max(5vw,16px)}
+.kp{background:#fff3b0;color:#111;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.todo{display:block;border:2px dashed var(--mut);color:var(--mut);padding:8px 12px;margin-top:10px;font-size:14px;font-style:italic}
+.top p.focus{font:500 19px/1.4 "Inter Tight",sans-serif;color:#fff;margin-top:20px}
+.work{padding-block:clamp(40px,5vw,64px) 24px}
+.work h2{font-size:clamp(30px,4vw,44px)}
+.work>.wrap>p{margin:6px 0 0;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:22px}
+.card{border-top:2px solid var(--ink);padding:16px 0 26px}
+.card .tag{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.card h3{font-size:26px;margin:6px 0 8px}
+.card h3 a{text-decoration:none}
+.card p{margin:0 0 8px;color:var(--mut)}
+.card .go{font-weight:600;font-size:15px;display:inline-block;margin-right:16px}
+.card .ph{background:var(--soft);border:1px solid var(--line);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;margin-bottom:12px;text-align:center;padding:12px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.more{margin-top:46px}
+.more h2{font-size:clamp(24px,3vw,32px)}
+.more>p{margin:6px 0 0;color:var(--mut)}
+.mcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:18px}
+.mcard{border-top:1px solid var(--line);padding:14px 0 24px}
+.mcard img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);margin-bottom:10px}
+.mcard .ph{background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;margin-bottom:10px;text-align:center;padding:12px}
+.mcard img.fit{object-fit:contain;background:#fff}
+.mcard h3{font-size:20px;margin:4px 0 6px}
+.mcard p{margin:0 0 6px;color:var(--mut);font-size:15px}
+@media(max-width:760px){.mcards{grid-template-columns:minmax(0,1fr)}}
+.top .q{font:600 clamp(22px,2.6vw,30px)/1.25 "Inter Tight",sans-serif;color:#fff;margin:16px 0 0;max-width:30ch}
+.lens{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.lens button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.lens button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lens button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cards{align-items:start}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border:1px solid var(--line);margin-bottom:12px;display:block}
+.card img.fit{object-fit:contain;background:#fff}
+.card .yr{font-size:13px;font-weight:600;color:var(--mut)}
+.card .todo{margin:0 0 12px}
+.tags{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
+.other{grid-column:1/-1;border-top:1px solid var(--line);padding:22px 0 6px;font:600 14px Inter,sans-serif;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.other[hidden]{display:none}
+.comm2{padding-top:24px;margin-top:24px;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.comm2 b{color:var(--ink);margin-right:10px}
+.abouth{font-size:clamp(30px,4vw,44px)}
+.mission{font:500 clamp(20px,2.2vw,26px)/1.35 "Inter Tight",sans-serif;max-width:46ch;margin:0 0 28px}
+.blurb{max-width:62ch;font-size:18px;margin:14px 0 28px}
+.blurb p{margin:0 0 12px}
+.tlh3{font-size:24px}
+</style>
+<style>
+.sitenav{background:#111;color:#f5f5f5;font:500 14px/1 Inter,Geist,system-ui,sans-serif;border-bottom:1px solid #2a2a2a}
+.sitenav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.sitenav a{color:#cfcfcf;text-decoration:none;padding:4px 0}
+.sitenav a:hover{color:#fff}
+.sitenav a[aria-current=page]{color:#fff;border-bottom:2px solid #fff}
+.sitenav .home{color:#fff;font-weight:650;margin-right:auto}
+</style>
+</head>
+<link rel="stylesheet" href="css/system.css">
+<body>
+<nav class="sitenav" aria-label="Site"><div class="in"><a href="#top" class="home">Kiran Panjwani</a><a href="#work">Work</a><a href="#about">About</a><a href="projects.html" target="_blank" rel="noopener noreferrer">Projects</a><a href="founderway.html" target="_blank" rel="noopener noreferrer">FounderWay</a><a href="blank-case-study.html" target="_blank" rel="noopener noreferrer">Blank</a><a href="blank-demo.html" target="_blank" rel="noopener noreferrer">Blank demo</a></div></nav>
+<header class="top pad" id="top">
+  <div class="wrap head">
+    <div>
+      <h1>Kiran Panjwani</h1>
+      <p class="q">How can AI challenge people to question their assumptions and test their ideas against evidence, rather than hand them answers?</p>
+      <div class="role">Cofounder and CEO of FounderWay. I've spent over a decade designing learning programs for founders.</div>
+      <div class="links"><a href="https://www.linkedin.com/in/kiranpanjwani/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://founderway.ai" target="_blank" rel="noopener noreferrer">founderway.ai</a><a href="#work">Work</a></div>
+    </div>
+    <div class="figs">
+      <div><b>2,000+</b><span>founders on FounderWay</span></div>
+      <div><b>720+</b><span>ventures funded or supported through public programs in Ontario</span></div>
+      <div><b>$52.4M</b><span>secured for a scaleup program</span></div>
+      <div><b>5</b><span>countries called home: Pakistan, Canada, the UAE, Qatar, the US</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="work pad" id="work" aria-label="Work">
+  <div class="wrap">
+    <p class="mission">My mission in life is to help people grow, and to build products that help them become sustainable in their lives and create impact in the world.</p>
+    <h2>Explore my work by research interest</h2>
+    <div class="lens" role="group" aria-label="Research interest">
+      <button type="button" data-f="all" aria-pressed="true">All work</button>
+      <button type="button" data-f="cognition" aria-pressed="false">Cognition &amp; learning</button>
+      <button type="button" data-f="communication" aria-pressed="false">Communication</button>
+      <button type="button" data-f="human-ai" aria-pressed="false">Human-AI relationships</button>
+    </div>
+    <div class="cards" id="cards">
+      <article class="card" data-id="founderway">
+        <a href="founderway.html" target="_blank" rel="noopener noreferrer"><img src="img/fw-2026-home.jpg" alt="FounderWay home today: ask Ace a question, quick starts, journey progress and perks" loading="lazy"></a>
+        <div class="yr">Dium 2021 to 2024 · FounderWay since December 2024 · CEO</div>
+        <h3><a href="founderway.html" target="_blank" rel="noopener noreferrer">FounderWay</a></h3>
+        <p>An AI platform for founders and the university innovation centers that serve them. 2,000+ founders, 15 institutional partners, and a paid pilot in a University of Richmond course starting January 2027.</p>
+        <a class="go" href="founderway.html" target="_blank" rel="noopener noreferrer">Read the case study</a>
+        <ul class="tags"><li>Cognition &amp; learning</li><li>Human-AI relationships</li></ul>
+      </article>
+      <article class="card" data-id="blank">
+        <a href="blank-case-study.html" target="_blank" rel="noopener noreferrer"><img src="img/blank-demo.jpg" alt="The Blank classroom demo: a live case for a student group, with the professor view beside it" loading="lazy"></a>
+        <div class="yr">2026 · design research</div>
+        <h3><a href="blank-case-study.html" target="_blank" rel="noopener noreferrer">Blank</a></h3>
+        <p>One multiplayer AI for a whole student group that asks and never answers. Grew out of about 200 conversations with professors and program directors.</p>
+        <a class="go" href="blank-case-study.html" target="_blank" rel="noopener noreferrer">Read the case study</a><a class="go" href="blank-demo.html" target="_blank" rel="noopener noreferrer">Try the demo</a>
+        <ul class="tags"><li>Cognition &amp; learning</li><li>Communication</li><li>Human-AI relationships</li></ul>
+      </article>
+      <article class="card" data-id="yapship">
+        <img src="img/yapship-yapbook.jpg" alt="The Yapship Yap Book: a grid of conversations turned into blog and LinkedIn posts, with their status" loading="lazy">
+        <div class="yr">2026 · designed and built it</div>
+        <h3>Yapship</h3>
+        <p>Founders stay quiet online. Yapship turns everyday conversations into blog and LinkedIn posts. That's what I'm testing now: <b>how much should AI add before it stops being your voice?</b></p>
+        <a class="go" href="projects.html#yapship" target="_blank" rel="noopener noreferrer">Read more</a><a class="go" href="https://www.yapship.com/" target="_blank" rel="noopener noreferrer">yapship.com</a>
+        <ul class="tags"><li>Communication</li><li>Human-AI relationships</li></ul>
+      </article>
+      <article class="card" data-id="squishloc">
+        <img class="fit" src="img/squishloc-prototypes.jpg" alt="SquishLoc parts laid out from the early prototype, through 3D printed parts, to injection molded samples" loading="lazy">
+        <div class="yr">2014 to 2018 · founder and designer</div>
+        <h3>SquishLoc</h3>
+        <p>A reusable, collapsible storage pouch for travel and food: fill, fold, lock. 201 backers funded it on Kickstarter (CA$8,727 on a CA$8,000 goal); it later sold on Amazon and was named a Top 20 product at Collision.</p>
+        <a class="go" href="projects.html#squishloc" target="_blank" rel="noopener noreferrer">Read more</a><a class="go" href="https://www.kickstarter.com/projects/40201441/squishloc-on-the-go-storage" target="_blank" rel="noopener noreferrer">Kickstarter</a>
+      </article>
+      <article class="card" data-id="funding">
+        <img class="fit" src="img/funding-study-chart.jpg" alt="Line chart of funded ventures by survival status, by funding year from 2007 to 2015" loading="lazy">
+        <div class="yr">2017 · MaRS Discovery District</div>
+        <h3>The impact of funding programs on funded ventures</h3>
+        <p>A study of eight years of MaRS funding programs (2007 to 2015): 362 projects, $8.1M, 282 Ontario ventures. Funded ventures created 678 net new jobs and raised $179M afterward.</p>
+        <a class="go" href="projects.html#funding" target="_blank" rel="noopener noreferrer">Read more</a>
+      </article>
+      <article class="card" data-id="grocery">
+        <div class="yr">Ahold Delhaize, Propulsion Labs · 2021 to 2023 · Manager, Innovation Products and Services</div>
+        <h3>Design research in grocery stores</h3>
+        <p><b>Associate Mobility:</b> my team ran 84 interviews with associates across 4 stores and watched each role on the floor. <b>Marty 2.0:</b> we gave Stop &amp; Shop's store robot cameras to read shelf tags, find gaps and catch wrong prices; tested in 6 stores.</p>
+        <a class="go" href="projects.html#grocery" target="_blank" rel="noopener noreferrer">Read more</a>
+        <ul class="tags"><li>Human-AI relationships</li></ul>
+      </article>
+      <article class="card" data-id="canvas">
+        <img src="img/expansion-canvas.jpg" alt="The International Expansion Scoping Canvas, a one page set of questions on goals, team, technology, market need and risks" loading="lazy">
+        <div class="yr">2018 · MaRS Discovery District, published 2019 with Export Development Canada</div>
+        <h3>International Expansion Scoping Canvas</h3>
+        <p>I interviewed about a dozen Canadian tech companies that had expanded abroad and turned what they told me into a one page canvas for ventures planning a move.</p>
+        <a class="go" href="projects.html#canvas" target="_blank" rel="noopener noreferrer">Read more</a>
+      </article>
+      <div class="other" id="other" hidden>Other work</div>
+    </div>
+  </div>
+</section>
+
+<section class="tl pad" id="about" aria-label="About me">
+  <div class="wrap">
+    <h2 class="abouth">About me</h2>
+    <div class="blurb">
+      <p>I love running, hiking and competing in triathlons, and I played field hockey at the University of Toronto. Having grown up in Karachi and lived in Montreal, Toronto, Dubai and Qatar, I love immersing myself in new cultures. I read and write Urdu and speak a little French. I have a bachelor's in business administration from the University of Toronto. I worked in banking, private equity and then with the government. I'm also trained as a chef, and studied French cuisine and chocolate in Toronto. I love experimenting in the kitchen, blending flavors from other cuisines, making seasonal chocolate truffles and hosting make your own pizza nights at home.</p>
+      <p>I'm a lifelong builder. I launched my first product on Kickstarter, and as cofounder and CEO of FounderWay I've worked with over 2,000 founders. I'm also active in the Boston startup community.</p>
+      <p>I care deeply about AI in education, its ethics and its impact on our children. After speaking with about 200 professors and program directors, I now help higher education institutions balance working with and without AI as they prepare tomorrow's workforce.</p>
+    </div>
+    <div class="tlhead">
+      <div>
+        <h3 class="tlh3">How I got here</h3>
+        <p>Switch on a layer to grow the line.</p>
+      </div>
+      <div class="layers" id="layers"></div>
+    </div>
+    <div class="line" id="line"></div>
+    <p class="comm2"><b>Communities</b> CIC and Impact Hub · Pace University Front Yard · Boston AI Week · Æthos AI · Nasdaq Milestone Circles</p>
+  </div>
+</section>
+
+
+
+<script>
+{
+const FLAGS={
+ pk:'<rect width="30" height="20" fill="#01411c"/><rect width="7.5" height="20" fill="#fff"/><circle cx="18.5" cy="10" r="5" fill="#fff"/><circle cx="20" cy="8.8" r="4.3" fill="#01411c"/><polygon points="22.6,5.6 23.1,7 24.6,7 23.4,7.9 23.9,9.3 22.6,8.4 21.4,9.3 21.9,7.9 20.7,7 22.2,7" fill="#fff"/>',
+ ca:'<rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><polygon points="15,3.2 16.3,5.6 17.6,5 17.1,9 18.9,7.2 19.4,8.4 21.2,8 20.6,10.4 21.5,10.9 18,13.8 18.4,15.1 15.3,14.6 15.3,17.2 14.7,17.2 14.7,14.6 11.6,15.1 12,13.8 8.5,10.9 9.4,10.4 8.8,8 10.6,8.4 11.1,7.2 12.9,9 12.4,5 13.7,5.6" fill="#d52b1e"/>',
+ ae:'<rect width="30" height="20" fill="#fff"/><rect x="7.5" width="22.5" height="6.67" fill="#00732f"/><rect x="7.5" y="13.33" width="22.5" height="6.67" fill="#000"/><rect width="7.5" height="20" fill="#ff0000"/>',
+ us:'<rect width="30" height="20" fill="#fff"/>'+[0,2,4,6,8,10,12].map(i=>`<rect y="${(i*20/13).toFixed(2)}" width="30" height="1.54" fill="#b22234"/>`).join('')+'<rect width="13" height="10.77" fill="#3c3b6e"/>',
+ qa:'<rect width="30" height="20" fill="#8a1538"/><polygon points="0,0 9,0 11.5,1.11 9,2.22 11.5,3.33 9,4.44 11.5,5.56 9,6.67 11.5,7.78 9,8.89 11.5,10 9,11.11 11.5,12.22 9,13.33 11.5,14.44 9,15.56 11.5,16.67 9,17.78 11.5,18.89 9,20 0,20" fill="#fff"/>',
+ th:'<rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.66" fill="#2d2a4a"/>',
+ sg:'<rect width="30" height="10" fill="#ef3340"/><rect y="10" width="30" height="10" fill="#fff"/><circle cx="6.5" cy="5" r="3.4" fill="#fff"/><circle cx="7.9" cy="5" r="3.2" fill="#ef3340"/>'
+};
+const flag=k=>`<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">${FLAGS[k]}</svg>`;
+const E=[
+ {t:'city',c:'Karachi',k:'Pakistan',f:'pk',w:'Born'},
+ {t:'life',w:'Childhood',h:'Where it started',p:'Born and raised in Karachi.'},
+ {t:'education',w:'School years',h:'O and A levels',o:'British and French schools, Karachi'},
+ {t:'city',c:'Montreal',k:'Canada',f:'ca',w:'Jan 2004'},
+ {t:'life',w:'2004',h:'A new country',p:'Moved to Canada in January 2004, starting in Montreal.'},
+ {t:'city',c:'Toronto',k:'Canada',f:'ca',w:'Sep 2004'},
+ {t:'education',w:'2004 to 2008',h:'Business school',o:'BBA, University of Toronto',p:'Finance, strategy and entrepreneurship.',l:['VP, U of T Entrepreneur Association','Chair, Residence Advisory Committee']},
+ {t:'athlete',w:'2005 to 2006',h:'Field hockey',o:'University of Toronto',p:'Played field hockey for the University of Toronto.'},
+ {t:'career',w:'Sep 2006 to 2008',h:'First taste of finance',o:'Wealth Management intern, Royal Bank of Canada',p:'Two internships in portfolio advisory for high net worth clients.'},
+ {t:'career',w:'2008 to Jun 2011',h:'Capital markets',o:'Portfolio Risk Associate, RBC',p:'Risk and quantitative analysis on portfolios for high net worth clients, foundations and institutions.',l:['Helped implement the Charles River system monitoring C$156B in assets']},
+ {t:'athlete',w:'May 2010',h:'Ottawa Race Weekend 10K',o:'Ottawa, ON'},
+ {t:'education',w:'Fall 2010',h:'Culinary Arts 1',o:'George Brown College, Toronto',p:'Chef training in French cuisine, alongside my job at RBC.'},
+ {t:'athlete',w:'Jun 2011',h:'Ride to Conquer Cancer',o:'Toronto to Niagara Falls, ON',p:'A two day charity cycling ride.'},
+ {t:'city',c:'Dubai and Doha',k:'UAE and Qatar',f:'ae',f2:'qa',w:'2011'},
+ {t:'career',w:'Jul 2011 to Dec 2013',h:'Running a business',o:'Chief Operating Officer, Accutime, Dubai',p:"Joined the family's private equity business in luxury fashion watches.",l:['Restructured 48 stores in mounting debt into 12 profitable ones','Built ecommerce and rewards partnerships']},
+ {t:'athlete',w:'Dec 2013',h:'Standard Chartered Run for a Reason',o:'Doha, Qatar'},
+ {t:'city',c:'Toronto',k:'Canada',f:'ca',w:'2014',x:'again'},
+ {t:'career',w:'Jul 2014 to Dec 2018',h:'Building a product',o:'Founder and CEO, Squishloc',p:'Designed a travel and food storage pouch, prototyped in Rhino and SolidWorks with 3D printing.',l:['Patent pending, manufactured overseas','Funded on Kickstarter by 201 backers, then sold on Amazon','Named a Top 20 product at Collision']},
+ {t:'education',w:'Summer 2014',h:'Culinary Arts 2',o:'George Brown College, Toronto',p:'Back in the kitchen for the second level of culinary arts.'},
+ {t:'career',w:'Nov 2014 to 2016',h:'Funding founders',o:'Funding Manager, MaRS Discovery District',p:'Ran a government funded venture program while building Squishloc.',l:['Funded 120 ventures with about $4M across 17 regional innovation centres','Ran investment committees of 30 C suite reviewers','Client management process study across Ontario\'s Regional Innovation Centres, Jun to Nov 2016']},
+ {t:'athlete',w:'May 2015',h:'Sporting Life 10K',o:'Toronto, ON'},
+ {t:'athlete',w:'Aug 2015',h:'Toronto Island Give-It-a-Tri',o:'Toronto, ON'},
+ {t:'athlete',w:'May 2016',h:'Sporting Life 10K',o:'Toronto, ON',p:'Back for a second year.'},
+ {t:'career',w:'2016 to Jul 2019',h:'Designing programs',o:'Senior Manager, Scale Venture Programs, MaRS; cofounder, Start Program',l:['Cofounded a program supporting 600 early stage ventures','Advisor bootcamps across 18 accelerators','Advised 60 scaleups and secured $52.4M through a pilot program','Funding impact study, Jun 2017 to Jan 2018','International expansion research, Jul to Dec 2018; canvas published Nov 2019 with Export Development Canada']},
+ {t:'career',w:'Sep 2017 to Dec 2018',h:'Chocolate, without the sugar',o:'Cofounder, Honest Noms Inc.',p:'Chocolate bonbons and bars free of processed sugars.'},
+ {t:'education',w:'Fall 2017',h:'Intro to Chocolate',o:'George Brown College, Toronto'},
+ {t:'city',c:'Cambridge',k:'United States',f:'us',w:'Boston area'},
+ {t:'education',w:'2018 to 2020',h:'Certificate in Strategy Management',o:'Harvard Extension School',p:'Completed in 2020, with design thinking coursework.'},
+ {t:'athlete',w:'Sep 2019',h:'Fall Classic 5K',o:'Cambridge, MA'},
+ {t:'career',w:'Jun 2020 to May 2021',h:'Teaching founders',o:'Innovation Consultant, independent',l:['Product market fit advising and design sprints','Taught 30 to 50 entrepreneurs at CIC','Built a design thinking curriculum for 200 students']},
+ {t:'athlete',w:'2021',h:'Always moving',p:'Runner, swimmer and hiker, and working on my golf game.'},
+ {t:'career',w:'Jun 2021 to Mar 2023',h:'Corporate innovation',o:'Manager, Innovation Products and Services, Propulsion Labs, Ahold Delhaize USA',l:['Associate Mobility, Oct 2021 to Mar 2023: 84 associate interviews across 4 stores','Marty 2.0 store robot, Jan to Apr 2022: tested in 6 Stop & Shop stores','Mentored MIT students on a stock replenishment project, Sep to Dec 2021','Ran 15 pilots; 3 scaled','Product practice across 2,000 US stores']},
+ {t:'career',w:'Jun 2021 to Nov 2024',h:'Advisor, then cofounder and COO',o:'Dium',p:'The company that became FounderWay.'},
+ {t:'career',w:'Sep 2023 to now',h:'Volunteering',o:'Aga Khan Foundation, Early Childhood Development Program',p:'Classes for parents and children from 3 months to 3 years.'},
+ {t:'career',w:'Jan 2024 to now',h:'FounderMatch',o:'FounderWay',p:'Started as an intern hackathon project; paired students across departments at live events. Piloted at TechCrunch San Francisco.'},
+ {t:'career',w:'Feb 2024 to now',h:'Advisory board',o:'The Front Yard, Pace University',p:'Programs, events and mentoring for student founders.'},
+ {t:'career',w:'Jun 2024 to now',h:'Teaching founders',o:'Instructor and founder advisor, CIC and Impact Hub',p:'About 80 founders across six cohorts.'},
+ {t:'career',w:'Jul 2024',h:'Fireside chat',o:'Johnson & Johnson, Women of Science Leadership Lounge',p:'Moderated a conversation with Michal Preminger, Head of J&J Innovation.'},
+ {t:'career',w:'Dec 2024 to now',h:'Building an AI platform',o:'Cofounder and CEO, FounderWay',p:'An AI-native platform that does work for founders, from step by step guidance to Ace Chat, workflows, a voice copilot and agents.',l:['2,000+ founders and 15 institutional partners, including Harvard Innovation Labs and the University of Richmond','Visible Hands Boston 2025 cohort, with a $5,000 grant (Oct 2025)','TechCrunch Startup Battlefield 200, Disrupt 2025 (Oct 2025)']},
+ {t:'athlete',w:'Apr 2023',h:"Lexington Patriots' Day 5 Mile",o:'Lexington, MA'},
+ {t:'athlete',w:'Aug 2023',h:'Boston Triathlon, sprint',o:'Boston, MA',p:'My first sprint triathlon.'},
+ {t:'athlete',w:'Sep 2023',h:'Title 9 Triathlon, sprint',o:'Hopkinton, MA'},
+ {t:'athlete',w:'Jun 2024',h:'Harvest Triathlon, Cranberry Tri-Fest',o:'Wareham, MA',p:'A personal milestone after coming back from an injury.'},
+ {t:'athlete',w:'Aug 2025',h:'Boston Triathlon, sprint',o:'Boston, MA'},
+ {t:'athlete',w:'May 2026',h:"M.O.M.'s Run 5K",o:'Somerville, MA'},
+ {t:'athlete',w:'Jun 2026',h:'Cohasset Triathlon, sprint',o:'Cohasset, MA'},
+ {t:'athlete',w:'Jul 2026',h:'Supertri Toronto, Olympic distance',o:'Toronto, ON',p:'My first Olympic distance triathlon.'},
+ {t:'athlete',w:'Oct 2026',h:'Boston 10K for Women',o:'Boston, MA'},
+ {t:'career',w:'Jun 2026 to now',h:'Blank',o:'Independent research project',p:'An AI facilitator for student breakout groups that asks instead of answers, and calls the professor in.'},
+ {t:'career',w:'Jul 2026 to now',h:'Platform strategy',o:'Head of Platform Strategy, TGN Ventures',p:'Advising on how venture platforms serve founders at scale.'},
+ {t:'career',w:'Sep 2026',h:'AI Go to Market panel',o:'Boston AI Week, at Venture Lane',p:'Hosted and moderated a four founder panel, becoming a quarterly series in 2027.'},
+ {t:'career',w:'Nov to Dec 2026',h:'Educator fieldwork',o:'NSF I-Corps',p:'About 12 interviews with teachers and professors.'},
+ {t:'athlete',w:'Nov 2026',h:'B.A.A. Boston Half',o:'Boston, MA, with the Dana-Farber team',p:'Ran and fundraised for Dana-Farber Cancer Institute.'},
+ {t:'career',w:'Jan 2027',h:'Into the classroom',o:'A university course pilot',p:'FounderWay used to teach a semester long university course.'},
+ {t:'next',w:'Next',h:'Blank, at the MIT Media Lab',p:'One AI for the whole group that asks instead of answers, studied as research on how people learn together with AI.'}
+];
+const L=[['career','Career'],['education','Education'],['athlete','Athlete']];
+const on={career:true,education:true,athlete:false,travel:false};
+try{const s=JSON.parse(localStorage.getItem('kp-layers')||'null');if(s)Object.assign(on,s)}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label={career:'Career',education:'Education',athlete:'Athlete',travel:'Travel',life:'Community',next:'What comes next'};
+const line=document.getElementById('line');
+line.innerHTML=E.map(e=>{
+  if(e.t==='city')return `<div class="it city"><div class="in"><div class="row"><div class="when">${esc(e.w)}</div><div class="dot">${flag(e.f)}</div><div class="body"><div class="cname">${esc(e.c)}<em>${esc(e.k)}${e.x?', '+esc(e.x):''}</em></div>${e.f2?`<div class="flags"><span><svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[e.f]}</svg>UAE</span><span><svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[e.f2]}</svg>Qatar</span></div>`:''}</div></div></div></div>`;
+  const mk=e.t==='travel'&&e.f?flag(e.f):`<span class="mk ${e.t}"></span>`;
+  return `<div class="it" data-t="${e.t}"><div class="in"><div class="row"><div class="when">${esc(e.w)}</div><div class="dot">${mk}</div><div class="body">${label[e.t]?`<div class="tag">${label[e.t]}</div>`:''}<h3>${esc(e.h)}</h3>${e.o?`<div class="org">${esc(e.o)}</div>`:''}${e.p?`<p>${esc(e.p)}</p>`:''}${e.l?`<ul>${e.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${e.fl?`<div class="flags">${e.fl.map(([k,n])=>`<span><svg viewBox="0 0 30 20" aria-hidden="true">${FLAGS[k]}</svg>${esc(n)}</span>`).join('')}</div>`:''}${e.ck?`<div class="check">${esc(e.ck)}</div>`:''}</div></div></div></div>`;
+}).join('');
+const lay=document.getElementById('layers');
+const n=t=>E.filter(e=>e.t===t).length;
+lay.innerHTML=L.map(([k,v])=>`<button data-k="${k}" aria-pressed="false"><span class="mk ${k}"></span>${v} <small>${n(k)}</small></button>`).join('');
+function apply(){
+  line.querySelectorAll('.it[data-t]').forEach(el=>{const t=el.dataset.t;el.classList.toggle('off',t in on&&!on[t])});
+  lay.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',on[b.dataset.k]?'true':'false'));
+  try{localStorage.setItem('kp-layers',JSON.stringify(on))}catch(e){}
+}
+lay.onclick=e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.k]=!on[b.dataset.k];apply()};
+apply();
+}
+</script>
+<script>
+{
+const order={
+ all:[['founderway','blank','yapship','squishloc','funding','grocery','canvas'],[]],
+ cognition:[['founderway','blank'],['yapship','funding','grocery','squishloc','canvas']],
+ communication:[['blank','yapship'],['founderway','grocery','squishloc','funding','canvas']],
+ 'human-ai':[['founderway','blank','yapship','grocery'],['squishloc','funding','canvas']]
+};
+const grid=document.getElementById('cards'),other=document.getElementById('other'),btns=document.querySelectorAll('.lens button');
+const card=id=>grid.querySelector('[data-id="'+id+'"]');
+function show(f){
+  if(!order[f])f='all';
+  const [fit,rest]=order[f];
+  fit.forEach(id=>grid.appendChild(card(id)));
+  other.hidden=!rest.length;grid.appendChild(other);
+  rest.forEach(id=>grid.appendChild(card(id)));
+  btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false'));
+}
+const fromURL=()=>new URLSearchParams(location.search).get('focus')||'all';
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const f=b.dataset.f,u=new URL(location.href);
+  if(f==='all')u.searchParams.delete('focus');else u.searchParams.set('focus',f);
+  u.hash='';history.pushState({f},'',u);show(f);
+}));
+addEventListener('popstate',()=>show(fromURL()));
+show(fromURL());
+}
+</script>
+</body>
+</html>
