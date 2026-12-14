@@ -90,6 +90,7 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
 .demo-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 .sech{padding-bottom:0}
 .sech h2{font-size:clamp(34px,4.4vw,56px);border-top:3px solid var(--ink);padding-top:22px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;border-top:1px solid var(--line);padding-top:32px}.rules h3{font-size:20px;margin-bottom:8px}.rules p{color:var(--mut);font-size:16px}.partic{margin-top:48px;max-width:70ch;border-top:1px solid var(--line);padding-top:32px}.partic p{margin:0 0 12px}@media(max-width:860px){.rules{grid-template-columns:minmax(0,1fr)}}
 .lead2{font-size:clamp(24px,2.8vw,34px);font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:0 0 14px}
 .kp{background:#fff3b0;color:#111;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .kpslot{max-width:62ch;margin-top:18px;font-size:18px}
@@ -219,6 +220,11 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
       <div class="pg"><h3>Awareness</h3><p>It notices who's quiet.</p><ul><li>Notices disagreement before the group does</li><li>Notices who hasn't spoken</li><li>Notices when a group is truly stuck, and reaches out to the professor</li></ul></div>
       <div class="pg"><h3>Curiosity</h3><p>Blank asks questions that open the conversation. It never closes one with an answer.</p><ul><li>Names the tension, then hands it back</li><li>Asks for evidence, not opinions</li><li>Pushes toward a plan the group can test</li></ul></div>
     </div>
+    <div class="rules">
+      <div><h3>When it asks</h3><p>Blank notices when a group is stuck: arguments going in circles, egos in the room, or a person who isn't speaking up. To do that, Blank has to know how many people are there, who is speaking, and whose voice is whose. It asks a question when the group is being unproductive.</p></div>
+      <div><h3>When it stays quiet</h3><p>It stays quiet when the group is being analytical, data backed, and thinking in the direction the professor set for the class and for Blank. Those two directions have to be the same.</p></div>
+      <div><h3>When it brings in the professor</h3><p>When clarification is truly needed: context is missing, something was left out, or the group has drifted from the direction twice. The third time, Blank informs the professor.</p></div>
+    </div>
   </div>
 </section>
 <section class="band" id="flow">
@@ -275,6 +281,8 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
         <tr><td>Never do the work</td><td>Give answers or hints on request</td><td>The struggle is where learning happens, and it's what lets hesitant professors say yes.</td></tr>
         <tr><td>Raise a hand</td><td>Interrupt, or wait to be asked</td><td>The group stays in charge of its own conversation. Being waved off is useful data, too.</td></tr>
         <tr><td>Reach the professor</td><td>Try to handle every situation</td><td>Some moments need a human. Blank's job is to know when, and to brief her well.</td></tr>
+        <tr><td>Tell the professor on the third drift</td><td>Step in every time a group wanders</td><td>If a group drifts from the direction twice, the third time Blank informs the professor.</td></tr>
+        <tr><td>Leave the output decisions with the professor</td><td>Let Blank set the scope</td><td>The depth of the study, the amount and type of research, and the time frame of the research or test stay with the professor.</td></tr>
         <tr><td>One Blank per group, multiplayer</td><td>One AI per student</td><td>Personal AI pulls students apart. A shared one gives them something to think through together.</td></tr>
       </tbody>
     </table></div>
@@ -288,7 +296,14 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
         <li>Does a visible hand raise change how much students trust and use AI?</li>
         <li>When is the right moment to call in the human, and what does she need to know?</li>
         <li>Can group level thinking be measured as reliably as an individual's?</li>
+        <li>Can Blank recognize what helped a group think better, and can the group do it on its own the next time?</li>
+        <li>Can one well timed question do more for a group than someone talking for 40% of the meeting?</li>
       </ol>
+    </div>
+    <div class="partic">
+      <p class="lead2">Participation is more than speaking time</p>
+      <p>Blank can see who is speaking and for how long. But it's not just about speaking. What matters is who is making a valuable contribution and who is asking the right questions. A person could be quiet, observe, and then ask one good question that moves the group in the direction it needs. That is more valuable than someone who has been speaking for 30 or 40% of the time.</p>
+      <p>The goal is to have no Blank in the room. If Blank wasn't there, how could this work with just humans? I'd be careful here, and I'd love to study and observe how to build those analytics.</p>
     </div>
 </div></section>
 <section class="band" id="leaves">

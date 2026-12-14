@@ -90,6 +90,7 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-h
 .sig s{text-decoration:none;flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px}
 .watch{background:transparent;border:2px solid var(--mut)}.ok{background:var(--ink)}
 .note{font-size:13px;color:var(--mut)}
+.moment{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:500;background:var(--ai)}
 .story{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,64px)}
 .story h2{font-size:clamp(28px,3.6vw,38px);max-width:22ch}
 .lede{font-size:18px;max-width:62ch;margin:14px 0 0}
@@ -186,6 +187,7 @@ h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-h
           <div class="kpi"><b id="kQ">0</b><span>questions Blank asked</span></div>
         </div>
         <div class="sec"><h3>Who is contributing</h3><div id="bars"></div><div class="note">Share of words posted by students</div></div>
+        <div class="sec"><h3>Moments that moved the group</h3><div id="mom"></div></div>
         <div class="sec"><h3>Depth of the group's thinking</h3><div class="ladder" id="ladder"></div></div>
         <div class="sec"><h3>Early signals</h3><div id="sig"></div></div>
       </div>
@@ -261,7 +263,7 @@ const steps=[
  {t:'2. A student asks for the answer',d:'Leo does what most students do with AI: asks it to solve the problem for them.',add:[{w:'maya',x:'I think $29 is too cheap. People pay that for a single tune up.'},{w:'priya',x:'My numbers say they break even around $34 a month per member.'},{w:'leo',x:'@Blank can you just tell us the right price so we can write it up?'}],depth:0,sig:[['watch','Sam has not posted in 12 minutes']]},
  {t:'3. Blank asks instead of answering',d:'Blank holds back the answer. It names the disagreement already in the room and hands it back to the group.',add:[{w:'blank',q:1,x:"I won't pick a price for you. But notice that Maya and Priya already disagree: one is reasoning from what customers pay today, the other from the shop's costs. What would you need to know about Harbor's customers to settle it?",tag:'Asked, not answered'}],depth:1,sig:[['watch','Sam has not posted in 15 minutes'],['ok','Group asked for an answer and was redirected']]},
  {t:'4. Drawing in the quiet voice',d:'The group starts comparing evidence. Blank notices Sam has been silent and invites him in with a specific, low stakes question.',add:[{w:'priya',x:'How often members actually come in. If it is twice a year, $29 is a gift to them.'},{w:'maya',x:'And whether they would switch from paying per repair at all.'},{w:'blank',q:1,x:"Sam, you've been reading along. Of the assumptions on the table, which one would you test first?",tag:'Invited a quiet member'}],depth:2,sig:[['ok','Blank invited Sam into the discussion'],['ok','Group is comparing evidence, not opinions']]},
- {t:'5. The thinking gets deeper',d:'Sam reframes the whole problem. Blank raises the bar again by asking for a test the group can actually run.',add:[{w:'sam',x:'Honestly, whether the 38 people on the waitlist want a subscription or just cheaper repairs. Those are different businesses.'},{w:'blank',q:1,x:"That's a sharper question than price. How could you test it with the owner this week, in under an hour?",tag:'Raised the bar'},{w:'leo',x:'Text the waitlist two options and see which one they pick. I can draft it tonight.'}],depth:3,sig:[['ok','All four members have contributed'],['ok','Sam raised the question the group is now working on']]},
+ {t:'5. The thinking gets deeper',d:'Sam, the quietest member, reframes the whole problem with one question. Blank raises the bar again by asking for a test the group can actually run.',mo:'Sam asked one question that moved the group from price to what customers want. He has the least speaking time.',add:[{w:'sam',x:'Honestly, whether the 38 people on the waitlist want a subscription or just cheaper repairs. Those are different businesses.'},{w:'blank',q:1,x:"That's a sharper question than price. How could you test it with the owner this week, in under an hour?",tag:'Raised the bar'},{w:'leo',x:'Text the waitlist two options and see which one they pick. I can draft it tonight.'}],depth:3,sig:[['ok','All four members have contributed'],['ok','Sam raised the question the group is now working on']]},
  {t:'6. The group owns the plan',d:'Blank keeps the notes, never the answer. The decision log is written from what students said.',add:[{w:'blank',k:'log'}],depth:3,sig:[['ok','Group has a testable plan with owners'],['ok','No answer was supplied by AI']]},
  {t:'7. Voice mode, in the room',d:'The same seat works at a physical table. Blank listens and speaks only when the group stalls or asks.',add:[{w:'blank',k:'voice',q:1}],depth:3,sig:[['ok','In person session, transcript saved for the group'],['ok','No answer was supplied by AI']]}
 ];
@@ -289,6 +291,7 @@ function render(){
   const tot=Object.values(words).reduce((a,b)=>a+b,0);
   $('bars').innerHTML=Object.keys(P).map(k=>{const v=tot?Math.round(words[k]/tot*100):0;return `<div class="bar"><span>${P[k].n}</span><div class="track"><div class="fill" style="width:${v}%;background:${P[k].c}"></div></div><span class="v">${v}%</span></div>`}).join('');
   $('ladder').innerHTML=RUNGS.map((r,j)=>`<div class="rung${j===s.depth?' now':j<s.depth?' hit':''}"><em></em>${r}</div>`).reverse().join('');
+  {const ms=shown.filter(st=>st.mo).map(st=>st.mo);$('mom').innerHTML=ms.length?ms.map(x=>`<div class="moment">${esc(x)}</div>`).join(''):'<div class="note">Nothing yet. A single good question can count for more than speaking time.</div>';}
   $('sig').innerHTML=s.sig.length?s.sig.map(([c,x])=>`<div class="sig"><s class="${c}"></s><span>${esc(x)}</span></div>`).join(''):'<div class="note">Nothing yet. Signals appear as the group works.</div>';
   document.querySelectorAll('#rail li').forEach((b,j)=>{b.classList.toggle('on',j===i);if(j===i){b.setAttribute('aria-current','step');$('rdot').style.transform='translateY('+(b.offsetTop+0)+'px)'}else b.removeAttribute('aria-current')});
   {const f=$('feed'),n=f.querySelector('.new');f.scrollTop=n?Math.max(0,n.offsetTop-f.offsetTop-12):f.scrollHeight;}
