@@ -99,7 +99,7 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
 </style>
 <section class="band hero" id="top">
   <div class="wrap">
-    <h1>Multiplying the teacher in every breakout room.</h1>
+    <h1>One agent, many players</h1>
     <div class="row">
       <div><p class="lede">A professor can only sit at one table. The best moments in group work happen when someone asks the right question at the right time, and most groups spend most of their time without that person. This case study follows the problem, the design of Blank, and the questions I want to study next.</p>
       <p style="margin:0"><a class="demo-btn" href="blank-demo.html" target="_blank" rel="noopener noreferrer">Try the demo</a></p></div>
@@ -128,7 +128,7 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
 <section class="band sech" id="problem"><div class="wrap"><h2>Problem and people</h2><p class="kpslot">Blank grew out of FounderWay. If I hadn't had the opportunity to immerse myself in FounderWay's journey from a B2C platform to B2B, and then into colleges and universities, I wouldn't have seen the gaps that AI is creating in learning and in how students are being taught, and how AI is truly eroding the learning space. If we don't do something, this will quickly make education redundant in some ways.</p></div></section>
 <section class="band" id="serves">
   <div class="wrap">
-    <p class="lead2">Two people at very different tables.</p>
+    <p class="lead2">The professor and the group</p>
     <div class="who">
       <div class="wc"><h3>The professor</h3><dl><dt>Wants</dt><dd>Every group to think harder, not just finish the task</dd><dt>Worries</dt><dd>AI doing the students' work; groups stuck where she can't see them</dd><dt>Does</dt><dd>Sets Blank's direction once per course and once per activity, then gets called in when a group needs her</dd></dl></div>
       <div class="wc"><h3>Students in a small group</h3><dl><dt>Want</dt><dd>To get unstuck and get it done</dd><dt>Struggle</dt><dd>Open problems, splitting the work, quiet voices, arguing in circles</dd><dt>Do</dt><dd>Switch Blank on for their group, keep talking, and call the professor when they need her</dd></dl></div>
@@ -137,13 +137,13 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
 </section>
 <section class="band" id="gap">
   <div class="wrap">
-    <p class="lead2">Group work breaks down the moment a group gets stuck.</p>
+    <p class="lead2">What happens when a group gets stuck?</p>
     <p class="sub">Students are often new to thinking through open problems together. When they hit a wall, there is no one at the table to help them reason through it. So they split the work, go quiet, or ask AI for the answer. It happens in every kind of group work.</p>
     <div class="tabs" role="tablist" aria-label="Kinds of group work" id="tabs"></div>
     <div class="story" id="story" role="tabpanel"></div>
     <p class="ex">Illustrative examples, drawn from patterns I have seen running programs, workshops and founder cohorts.</p>
     <div class="probs" style="grid-template-columns:minmax(0,1fr)">
-      <div class="pb key"><h3>And AI tends to do the work</h3><p>In my conversations with professors and program directors through FounderWay, many told me plainly they don't want AI in their classrooms, because it hands students the answer. Blank starts from the opposite place: it is not the AI that does the work.</p></div>
+      <div class="pb key"><h3>And AI tends to do the work</h3><p>In my conversations with professors and program directors through FounderWay, many told me plainly they don't want AI in their classrooms, because it hands students the answer.</p></div>
     </div>
   </div>
 </section>
@@ -155,8 +155,8 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
         <div class="nums"><div><b>200</b><span>professors and program directors I've talked with</span></div><div><b>Since 2021</b><span>building FounderWay (as Dium, then FounderWay)</span></div></div>
       </div>
       <div class="otx">
-        <p>I didn't set out to build a classroom AI. The problem found me.</p>
-        <p>Building FounderWay, an AI-native platform for founders, I've talked with about 200 professors and program directors. We were working out how to build workbooks and curriculum inside the platform, and the same story kept coming up on its own: how hard it is to teach well when students split into groups and the teacher can only be in one place.</p>
+        <p>This came out of FounderWay.</p>
+        <p>Building FounderWay, an AI platform for founders, I've talked with about 200 professors and program directors. We were working out how to build workbooks and curriculum inside the platform, and the same story kept coming up on its own: how hard it is to teach well when students split into groups and the teacher can only be in one place.</p>
         <p>Those conversations are the research behind this case study.</p>
         <p>FounderWay started by selling to founders directly. When we pivoted to selling to universities and programs, my conversations changed. I was now talking with the directors and administrators of accelerator programs, many of whom also teach entrepreneurship or strategy at their schools. Over about 200 of these conversations, I kept hearing the same thing: AI is moving fast and higher ed is slow to catch up. Schools either shut AI down or don't help students get ready for the job market, and most AI tools just hand students the answers. Before testing anything, I'd start with observation: sitting in classes to see how the best teachers build analytical thinking, and how students take it in.</p>
         <p>In 2024, a law professor at Pace told me they were firmly against AI in the classroom: it hallucinates and gets things wrong, and it can. I asked them to show me what they had actually typed. Their prompt had far less context than they had just given me out loud, explaining what they wanted. That showed me a gap between what we expect AI to already know and what we actually tell it.</p>
@@ -184,13 +184,13 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
 <section class="band sech" id="solution"><div class="wrap"><h2>Solution and design rationale</h2></div></section>
 <section class="band idea" id="idea" style="padding-top:0">
   <div class="wrap">
-    <div class="row2"><p class="lead2">Where the professor can't be, Blank is.</p><p class="sub" style="margin:0">Blank is a twin of the professor's intent in every group she can't sit with. It listens, notices when a group is stuck, and asks the question that gets them moving again. When a group truly needs her, Blank reaches out. If the professor is available at that time, she can join. Otherwise she gets a brief text message or email with the question, and Blank brings her answer back to the team.</p></div>
+    <div class="row2"><p class="lead2">An AI that asks instead of answers</p><p class="sub" style="margin:0">Blank is a twin of the professor's intent in every group she can't sit with. It listens, notices when a group is stuck, and asks the question that gets them moving again. When a group truly needs her, Blank reaches out. If the professor is available at that time, she can join. Otherwise she gets a brief text message or email with the question, and Blank brings her answer back to the team.</p></div>
     <div class="rooms" id="rooms" aria-label="Four breakout groups: the professor at one, Blank at the others"></div>
   </div>
 </section>
 <section class="band beh" id="behaves">
   <div class="wrap">
-    <p class="lead2">It shows up with intention, awareness and curiosity.</p>
+    <p class="lead2">It asks, it notices, it brings people in</p>
     <p class="sub">Most AI waits to be asked, or talks whenever it can. Blank behaves like a thoughtful person at the table: it has a face, it shows what it's feeling, and it raises its hand. Pick a state to see it.</p>
     <div class="stage">
       <div class="orbbox">
@@ -216,16 +216,16 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
     </div>
     <div class="pgrid">
       <div class="pg"><h3>Intention</h3><p>Blank only speaks when it has a reason, and shows the reason before it says anything.</p><ul><li>Raises its hand instead of interrupting</li><li>The group lets it in, or waves it off</li><li>Waved off often, it raises its hand less</li></ul></div>
-      <div class="pg"><h3>Awareness</h3><p>Blank reads the room, not just the words.</p><ul><li>Notices disagreement before the group does</li><li>Notices who hasn't spoken</li><li>Notices when a group is truly stuck, and reaches out to the professor</li></ul></div>
+      <div class="pg"><h3>Awareness</h3><p>It notices who's quiet.</p><ul><li>Notices disagreement before the group does</li><li>Notices who hasn't spoken</li><li>Notices when a group is truly stuck, and reaches out to the professor</li></ul></div>
       <div class="pg"><h3>Curiosity</h3><p>Blank asks questions that open the conversation. It never closes one with an answer.</p><ul><li>Names the tension, then hands it back</li><li>Asks for evidence, not opinions</li><li>Pushes toward a plan the group can test</li></ul></div>
     </div>
   </div>
 </section>
 <section class="band" id="flow">
   <div class="wrap">
-    <p class="lead2">The professor sets the intent. Blank carries it.</p>
+    <p class="lead2">The professor sets it up</p>
     <div class="phase">
-      <div class="ph"><h3>Before class</h3><p>Minutes of setup, done once per course and once per activity.</p><span class="who-t">The professor</span></div>
+      <div class="ph"><h3>Before class</h3><p>Setup for each course and each activity. Nothing is ever done once: Blank keeps learning and changing as the course goes on.</p><span class="who-t">The professor</span></div>
       <div class="vsteps">
         <div class="vs"><b>Blank learns how the professor teaches</b><span>This can be done in one of two ways, or both. The professor can fill out an onboarding form, or upload a few of their class transcripts, and Blank can learn from their methodology of interaction with students.</span></div>
         <div class="vs"><b>Introduces themselves</b><span>Who they are, what they teach, how they like students to think.</span></div>
@@ -258,7 +258,7 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
       </div>
     </div>
     <div class="phase">
-      <div class="ph"><h3>After class</h3><p>A readout for everyone who was in the room, and the one who wasn't.</p><span class="who-t">The professor and the group</span></div>
+      <div class="ph"><h3>After class</h3><p>What the professor sees.</p><span class="who-t">The professor and the group</span></div>
       <div class="vsteps">
         <div class="vs"><b>The professor gets a readout per group</b><span>Where each group started, where it got to, who contributed, and where it got stuck.</span></div>
         <div class="vs"><b>The group gets its decision log</b><span>What they decided, in their own words, and what they still need to settle.</span></div>
@@ -268,7 +268,7 @@ h2{font-size:clamp(32px,4.2vw,50px);max-width:20ch}
 </section>
 <section class="band" id="choices">
   <div class="wrap">
-    <p class="lead2">Every design decision, and why.</p>
+    <p class="lead2">Why I made each choice</p>
     <div class="dec"><table>
       <thead><tr><th>Chose</th><th>Instead of</th><th>Because</th></tr></thead>
       <tbody>
